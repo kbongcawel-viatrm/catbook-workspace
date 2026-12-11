@@ -52,4 +52,6 @@ The Catppuccin CSS is generated from `src/catppuccin.scss` by the `build` script
 
 ## GitHub Pages and CI
 
-`index.html` is a lightweight Catppuccin Mocha landing page for GitHub Pages. The `mdBook checks` GitHub Actions workflow installs the precompiled mdBook v0.5.4 Linux binary, builds the Catppuccin CSS and template, and runs `mdbook test template`. Rust is installed in CI because `mdbook test` invokes `rustdoc` for Rust code blocks.
+`index.html` is a lightweight Catppuccin Mocha landing page for GitHub Pages. The `Build and deploy Catbook` GitHub Actions workflow installs the precompiled mdBook v0.5.4 Linux binary, builds the Catppuccin CSS and template, runs `mdbook test template`, and assembles the Pages artifact with the book under `/template/`. It deploys on pushes to `main` and manual runs; pull requests build and test without deploying. Rust is installed in CI because `mdbook test` invokes `rustdoc` for Rust code blocks.
+
+In repository settings, choose **Settings → Pages → Build and deployment → Source → GitHub Actions**.
