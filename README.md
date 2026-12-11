@@ -1,5 +1,6 @@
 [![Build and deploy Catbook](https://github.com/kbongcawel-viatrm/catbook-workspace/actions/workflows/catbook-deploy.yml/badge.svg)](https://github.com/kbongcawel-viatrm/catbook-workspace/actions/workflows/catbook-deploy.yml)
-
+[![GitHub repository](https://img.shields.io/badge/GitHub-Repository-181717?logo=github&logoColor=white)](https://github.com/kbongcawel-viatrm/catbook-workspace)
+[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Live-222222?logo=githubpages&logoColor=white)](https://kbongcawel-viatrm.github.io/catbook-workspace/)
 
 
 <h1 align="center">
