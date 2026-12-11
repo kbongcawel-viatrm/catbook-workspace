@@ -1,6 +1,23 @@
-# catbook-workspace
+<h1 align="center">
+  <img src="https://raw.githubusercontent.com/catppuccin/catppuccin/main/assets/logos/exports/1544x1544_circle.png" width="96" alt="Catppuccin logo" /><br />
+  Catbook Workspace
+</h1>
 
-Reusable mdBook workspace for publishing Markdown from multiple GitHub repositories as static pages with the Catppuccin theme. The theme source and example structure are adapted from [catppuccin/mdBook](https://github.com/catppuccin/mdBook).
+<p align="center">
+  <strong>One reusable mdBook workspace for publishing repository docs with Catppuccin.</strong>
+</p>
+
+<p align="center">
+  <a href="https://github.com/rust-lang/mdBook"><img src="https://img.shields.io/badge/mdBook-0.5.4-cba6f7?style=for-the-badge&labelColor=1e1e2e" alt="mdBook 0.5.4" /></a>
+  <a href="https://github.com/catppuccin/mdBook"><img src="https://img.shields.io/badge/theme-Catppuccin-f5c2e7?style=for-the-badge&labelColor=1e1e2e" alt="Catppuccin theme" /></a>
+  <a href="https://www.cloudflare.com/developer-platform/products/pages/"><img src="https://img.shields.io/badge/deploy-Cloudflare%20Pages-89b4fa?style=for-the-badge&labelColor=1e1e2e" alt="Cloudflare Pages ready" /></a>
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/catppuccin/mdBook/main/assets/mocha.webp" alt="Catppuccin Mocha theme preview" width="100%" />
+</p>
+
+Catbook Workspace adapts the structure and workflow of [Catppuccin for mdBook](https://github.com/catppuccin/mdBook) for building consistent static documentation from multiple GitHub repositories. This README uses a **Mocha-inspired** dark palette; the book template defaults to Latte with Mocha as its preferred dark theme.
 
 ## Prerequisites
 
