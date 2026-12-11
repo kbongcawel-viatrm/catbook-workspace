@@ -1,3 +1,7 @@
+[![Build and deploy Catbook](https://github.com/kbongcawel-viatrm/catbook-workspace/actions/workflows/catbook-deploy.yml/badge.svg)](https://github.com/kbongcawel-viatrm/catbook-workspace/actions/workflows/catbook-deploy.yml)
+
+
+
 <h1 align="center">
   <img src="https://raw.githubusercontent.com/catppuccin/catppuccin/main/assets/logos/exports/1544x1544_circle.png" width="96" alt="Catppuccin logo" /><br />
   Catbook Workspace
