@@ -22,8 +22,47 @@
         --mauve: #cba6f7;
         --blue: #89b4fa;
         --green: #a6e3a1;
+        --header-bg: #1e1e2ed9;
+        --header-border: #45475a99;
+        --section-border: #45475a88;
+        --hero-ring: #cba6f733;
+        --hero-ring-outer: #cba6f70d;
+        --hero-ring-inner: #cba6f708;
+        --orbit-ring: #89b4fa33;
+        --orbit-ring-outer: #89b4fa0a;
+        --orbit-ring-inner: #89b4fa07;
+        --preview-shadow: #11111b88;
+        --feature-bg: #181825a8;
+        --accent-tint: #cba6f71a;
+        --accent-border: #cba6f755;
         --body: "DM Sans", sans-serif;
         --display: "Manrope", sans-serif;
+      }
+      :root[data-theme="light"] {
+        color-scheme: light;
+        --base: #f7f4fd;
+        --mantle: #ebe4fa;
+        --surface: #ebe4fa;
+        --surface-border: #d7cbed;
+        --text: #2e2347;
+        --muted: #514568;
+        --subtle: #6e6687;
+        --mauve: #7556c4;
+        --blue: #7556c4;
+        --green: #6e6687;
+        --header-bg: #f7f4fddd;
+        --header-border: #d7cbed;
+        --section-border: #d7cbed;
+        --hero-ring: #7556c433;
+        --hero-ring-outer: #7556c40d;
+        --hero-ring-inner: #7556c408;
+        --orbit-ring: #7556c433;
+        --orbit-ring-outer: #7556c40a;
+        --orbit-ring-inner: #7556c407;
+        --preview-shadow: #2e234722;
+        --feature-bg: #ebe4fa;
+        --accent-tint: #7556c41a;
+        --accent-border: #7556c455;
       }
       * { box-sizing: border-box; }
       html { scroll-behavior: smooth; scroll-padding-top: 88px; }
@@ -31,15 +70,20 @@
       a { color: inherit; text-decoration: none; }
       a:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
       .container { width: min(1100px, calc(100% - 48px)); margin-inline: auto; }
-      .site-header { position: sticky; top: 0; z-index: 5; border-bottom: 1px solid #45475a99; background: #1e1e2ed9; backdrop-filter: blur(16px); }
+      .site-header { position: sticky; top: 0; z-index: 5; border-bottom: 1px solid var(--header-border); background: var(--header-bg); backdrop-filter: blur(16px); }
       .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
       .brand { display: inline-flex; align-items: center; gap: 12px; font: 800 14px var(--display); letter-spacing: -.03em; }
       .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 11px; background: var(--mauve); color: var(--base); font: 800 19px var(--display); }
       .nav-links { display: flex; align-items: center; gap: 30px; color: var(--muted); font-size: 13px; font-weight: 600; }
       .nav-links a:hover { color: var(--text); }
       .nav-cta { padding: 10px 15px; border: 1px solid var(--surface-border); border-radius: 10px; color: var(--text); }
-      .hero { position: relative; overflow: hidden; padding: 96px 0 76px; }
-      .hero::before { content: ""; position: absolute; width: 530px; height: 530px; right: -220px; top: -260px; border: 1px solid #cba6f733; border-radius: 50%; box-shadow: 0 0 0 58px #cba6f70d, 0 0 0 116px #cba6f708; pointer-events: none; }
+      .theme-toggle { display: inline-flex; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid var(--surface-border); border-radius: 10px; background: var(--mantle); color: var(--text); font: 600 12px var(--body); cursor: pointer; }
+      .theme-toggle:hover { border-color: var(--mauve); }
+      .theme-toggle:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+      .hero { position: relative; isolation: isolate; overflow: hidden; padding: 96px 0 76px; background: var(--base); }
+      .hero-video { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .36; }
+      .hero::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--base) 90%, transparent), color-mix(in srgb, var(--base) 76%, transparent)), linear-gradient(0deg, var(--base), transparent 42%, color-mix(in srgb, var(--base) 35%, transparent)); pointer-events: none; }
+      .hero::before { content: ""; position: absolute; width: 530px; height: 530px; right: -220px; top: -260px; border: 1px solid var(--hero-ring); border-radius: 50%; box-shadow: 0 0 0 58px var(--hero-ring-outer), 0 0 0 116px var(--hero-ring-inner); pointer-events: none; }
       .hero-grid { position: relative; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 72px; }
       .eyebrow, .section-kicker { display: inline-flex; align-items: center; gap: 10px; color: var(--mauve); font-size: 11px; font-weight: 700; letter-spacing: .08em; }
       .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px #a6e3a11c; }
@@ -55,8 +99,8 @@
       .button-link { color: var(--muted); }
       .hero-meta { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 52px; color: var(--subtle); font-size: 11px; font-weight: 600; }
       .theme-stage { position: relative; min-height: 370px; display: grid; place-items: center; }
-      .stage-orbit { position: absolute; width: 330px; height: 330px; border: 1px solid #89b4fa33; border-radius: 50%; box-shadow: 0 0 0 34px #89b4fa0a, 0 0 0 68px #89b4fa07; }
-      .preview { position: relative; width: min(100%, 390px); overflow: hidden; border: 1px solid var(--surface-border); border-radius: 18px; background: var(--mantle); box-shadow: 0 28px 70px #11111b88; transform: rotate(1.5deg); }
+      .stage-orbit { position: absolute; width: 330px; height: 330px; border: 1px solid var(--orbit-ring); border-radius: 50%; box-shadow: 0 0 0 34px var(--orbit-ring-outer), 0 0 0 68px var(--orbit-ring-inner); }
+      .preview { position: relative; width: min(100%, 390px); overflow: hidden; border: 1px solid var(--surface-border); border-radius: 18px; background: var(--mantle); box-shadow: 0 28px 70px var(--preview-shadow); transform: rotate(1.5deg); }
       .preview-top { display: flex; align-items: center; justify-content: space-between; padding: 14px 17px; border-bottom: 1px solid var(--surface); color: var(--muted); font-size: 11px; font-weight: 600; }
       .window-dots { display: flex; gap: 6px; }
       .window-dots i { width: 7px; height: 7px; border-radius: 50%; background: #f38ba8; }
@@ -77,8 +121,8 @@
       .section h2 { margin: 12px 0; font: 800 clamp(2rem, 4vw, 3rem)/1.1 var(--display); letter-spacing: -.055em; }
       .section-intro { max-width: 620px; color: var(--muted); font-size: 14px; line-height: 1.8; }
       .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-      .feature { min-height: 172px; padding: 21px; border: 1px solid var(--surface-border); border-radius: 14px; background: #181825a8; }
-      .feature-mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; background: #cba6f71a; color: var(--mauve); font: 700 15px var(--display); }
+      .feature { min-height: 172px; padding: 21px; border: 1px solid var(--surface-border); border-radius: 14px; background: var(--feature-bg); }
+      .feature-mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; background: var(--accent-tint); color: var(--mauve); font: 700 15px var(--display); }
       .feature h3 { margin: 17px 0 8px; font: 700 15px var(--display); }
       .feature p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
       .stack-controls { display: flex; justify-content: flex-end; margin: -12px 0 10px; }
@@ -90,12 +134,12 @@
       .stack-window:focus-within .stack-track,
       .stack-track.is-paused { animation-play-state: paused; }
       .stack-group { display: flex; flex: none; gap: 12px; padding-right: 12px; }
-      .stack-item { flex: 0 0 148px; min-height: 126px; display: flex; flex-direction: column; justify-content: space-between; padding: 16px; border: 1px solid var(--surface-border); border-radius: 13px; background: #181825a8; }
+      .stack-item { flex: 0 0 148px; min-height: 126px; display: flex; flex-direction: column; justify-content: space-between; padding: 16px; border: 1px solid var(--surface-border); border-radius: 13px; background: var(--feature-bg); }
       .stack-icon { width: 30px; height: 30px; object-fit: contain; }
       .stack-label { display: flex; flex-direction: column; gap: 4px; }
       .stack-label strong { font: 700 13px var(--display); color: var(--text); }
       .stack-label span { color: var(--subtle); font-size: 10px; }
-      .stack-item.is-core { border-color: #cba6f755; }
+      .stack-item.is-core { border-color: var(--accent-border); }
       .stack-note { margin: 14px 0 0; color: var(--subtle); font-size: 11px; line-height: 1.7; }
       @keyframes stack-marquee { to { transform: translateX(-50%); } }
       .footer { padding: 28px 0 40px; color: var(--subtle); font-size: 11px; }
@@ -116,6 +160,7 @@
       }
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+        .hero-video { display: none; }
         .stack-window { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
         .stack-track { animation: none; }
       }
@@ -128,6 +173,7 @@
         <div class="nav-links">
           <a href="#workflow">How it works</a>
           <a href="#template">The template</a>
+          <button class="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false"><span aria-hidden="true">☀</span><span>Light mode</span></button>
           <a class="nav-cta" href="https://github.com/kbongcawel-viatrm/catbook-workspace">GitHub</a>
         </div>
       </nav>
@@ -135,6 +181,9 @@
 
     <main>
       <section class="hero" id="home">
+        <video class="hero-video" autoplay muted loop playsinline aria-hidden="true" tabindex="-1">
+          <source src="./assets/tech/bg-a.mp4" type="video/mp4">
+        </video>
         <div class="container hero-grid">
           <div>
             <div class="eyebrow"><span class="status-dot"></span> A reusable home for repository docs</div>
@@ -225,6 +274,24 @@
 
     <footer class="container footer">Catbook Workspace · mdBook with Catppuccin</footer>
     <script>
+      const themeToggle = document.querySelector(".theme-toggle");
+      const storedTheme = localStorage.getItem("catbook-theme");
+      const initialTheme = storedTheme === "light" ? "light" : "dark";
+      document.documentElement.dataset.theme = initialTheme;
+      const updateThemeToggle = (theme) => {
+        const light = theme === "light";
+        themeToggle.setAttribute("aria-pressed", String(light));
+        themeToggle.setAttribute("aria-label", `Switch to ${light ? "dark" : "light"} theme`);
+        themeToggle.innerHTML = `<span aria-hidden="true">${light ? "☾" : "☀"}</span><span>${light ? "Dark mode" : "Light mode"}</span>`;
+      };
+      updateThemeToggle(initialTheme);
+      themeToggle.addEventListener("click", () => {
+        const nextTheme = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+        document.documentElement.dataset.theme = nextTheme;
+        localStorage.setItem("catbook-theme", nextTheme);
+        updateThemeToggle(nextTheme);
+      });
+
       const stackTrack = document.getElementById("stack-track");
       const stackToggle = document.querySelector(".stack-toggle");
       stackToggle.addEventListener("click", () => {
