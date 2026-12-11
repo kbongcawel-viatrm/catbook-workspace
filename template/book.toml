@@ -11,7 +11,8 @@ edition = "2021"
 default-theme = "latte"
 preferred-dark-theme = "mocha"
 additional-css = [
-  "./theme/catppuccin.css"
+  "./theme/catppuccin.css",
+  "./theme/catbook-overrides.css"
 ]
 no-section-label = true
 git-repository-url = "https://github.com/catppuccin/mdBook"

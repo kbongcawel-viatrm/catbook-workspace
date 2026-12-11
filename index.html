@@ -4,24 +4,172 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#1e1e2e">
+    <meta name="description" content="A reusable mdBook workspace for publishing repository documentation with Catppuccin.">
     <title>Catbook Workspace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
     <style>
-      :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #1e1e2e; color: #cdd6f4; }
-      body { max-width: 48rem; margin: 12vh auto; padding: 0 1.5rem; }
-      h1 { color: #cba6f7; font-size: clamp(2.5rem, 8vw, 4rem); margin-bottom: .5rem; }
-      p { line-height: 1.7; color: #bac2de; }
-      a { color: #f5c2e7; }
-      .card { border: 1px solid #45475a; border-radius: 1rem; padding: 1.5rem; background: #181825; }
-      .pill { display: inline-block; color: #1e1e2e; background: #cba6f7; border-radius: 99px; padding: .3rem .7rem; font-size: .85rem; font-weight: 700; }
+      :root {
+        color-scheme: dark;
+        --base: #1e1e2e;
+        --mantle: #181825;
+        --surface: #313244;
+        --surface-border: #45475a;
+        --text: #e6e9f4;
+        --muted: #c3c9dc;
+        --subtle: #a6adc8;
+        --mauve: #cba6f7;
+        --blue: #89b4fa;
+        --green: #a6e3a1;
+        --body: "DM Sans", sans-serif;
+        --display: "Manrope", sans-serif;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+      body { margin: 0; background: var(--base); color: var(--text); font-family: var(--body); -webkit-font-smoothing: antialiased; }
+      a { color: inherit; text-decoration: none; }
+      a:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+      .container { width: min(1100px, calc(100% - 48px)); margin-inline: auto; }
+      .site-header { position: sticky; top: 0; z-index: 5; border-bottom: 1px solid #45475a99; background: #1e1e2ed9; backdrop-filter: blur(16px); }
+      .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+      .brand { display: inline-flex; align-items: center; gap: 12px; font: 800 14px var(--display); letter-spacing: -.03em; }
+      .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 11px; background: var(--mauve); color: var(--base); font: 800 19px var(--display); }
+      .nav-links { display: flex; align-items: center; gap: 30px; color: var(--muted); font-size: 13px; font-weight: 600; }
+      .nav-links a:hover { color: var(--text); }
+      .nav-cta { padding: 10px 15px; border: 1px solid var(--surface-border); border-radius: 10px; color: var(--text); }
+      .hero { position: relative; overflow: hidden; padding: 96px 0 76px; }
+      .hero::before { content: ""; position: absolute; width: 530px; height: 530px; right: -220px; top: -260px; border: 1px solid #cba6f733; border-radius: 50%; box-shadow: 0 0 0 58px #cba6f70d, 0 0 0 116px #cba6f708; pointer-events: none; }
+      .hero-grid { position: relative; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 72px; }
+      .eyebrow, .section-kicker { display: inline-flex; align-items: center; gap: 10px; color: var(--mauve); font-size: 11px; font-weight: 700; letter-spacing: .08em; }
+      .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px #a6e3a11c; }
+      .hero h1 { max-width: 620px; margin: 30px 0 18px; font: 800 clamp(3.5rem, 7vw, 6.5rem)/.99 var(--display); letter-spacing: -.075em; }
+      .hero h1 span { color: var(--mauve); }
+      .hero h2 { margin: 0 0 14px; color: var(--text); font: 700 19px var(--display); }
+      .hero-copy { max-width: 500px; color: var(--muted); font-size: 15px; line-height: 1.85; }
+      .hero-actions { display: flex; align-items: center; gap: 24px; margin-top: 28px; }
+      .button { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 18px; border-radius: 11px; font-size: 13px; font-weight: 700; transition: transform .18s ease, background .18s ease; }
+      .button:hover { transform: translateY(-2px); }
+      .button-primary { background: var(--mauve); color: var(--base); }
+      .button-primary:hover { background: #d8b9fa; }
+      .button-link { color: var(--muted); }
+      .hero-meta { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 52px; color: var(--subtle); font-size: 11px; font-weight: 600; }
+      .theme-stage { position: relative; min-height: 370px; display: grid; place-items: center; }
+      .stage-orbit { position: absolute; width: 330px; height: 330px; border: 1px solid #89b4fa33; border-radius: 50%; box-shadow: 0 0 0 34px #89b4fa0a, 0 0 0 68px #89b4fa07; }
+      .preview { position: relative; width: min(100%, 390px); overflow: hidden; border: 1px solid var(--surface-border); border-radius: 18px; background: var(--mantle); box-shadow: 0 28px 70px #11111b88; transform: rotate(1.5deg); }
+      .preview-top { display: flex; align-items: center; justify-content: space-between; padding: 14px 17px; border-bottom: 1px solid var(--surface); color: var(--muted); font-size: 11px; font-weight: 600; }
+      .window-dots { display: flex; gap: 6px; }
+      .window-dots i { width: 7px; height: 7px; border-radius: 50%; background: #f38ba8; }
+      .window-dots i:nth-child(2) { background: #f9e2af; }
+      .window-dots i:nth-child(3) { background: #a6e3a1; }
+      .preview-content { padding: 24px; }
+      .preview-kicker { color: var(--blue); font-size: 10px; font-weight: 700; letter-spacing: .08em; }
+      .preview h3 { margin: 12px 0 9px; font: 800 25px var(--display); letter-spacing: -.05em; }
+      .preview p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+      .flavors { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+      .flavor { display: inline-flex; align-items: center; gap: 7px; padding: 7px 9px; border: 1px solid var(--surface-border); border-radius: 9px; color: var(--text); font-size: 10px; font-weight: 600; }
+      .flavor i { width: 8px; height: 8px; border-radius: 50%; background: var(--mauve); }
+      .flavor:nth-child(2) i { background: #f5c2e7; }
+      .flavor:nth-child(3) i { background: var(--blue); }
+      .flavor:nth-child(4) i { background: var(--green); }
+      .section { padding: 78px 0; border-top: 1px solid #45475a88; }
+      .section-heading { max-width: 650px; margin-bottom: 30px; }
+      .section h2 { margin: 12px 0; font: 800 clamp(2rem, 4vw, 3rem)/1.1 var(--display); letter-spacing: -.055em; }
+      .section-intro { max-width: 620px; color: var(--muted); font-size: 14px; line-height: 1.8; }
+      .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .feature { min-height: 172px; padding: 21px; border: 1px solid var(--surface-border); border-radius: 14px; background: #181825a8; }
+      .feature-mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; background: #cba6f71a; color: var(--mauve); font: 700 15px var(--display); }
+      .feature h3 { margin: 17px 0 8px; font: 700 15px var(--display); }
+      .feature p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+      .footer { padding: 28px 0 40px; color: var(--subtle); font-size: 11px; }
+      @media (max-width: 760px) {
+        .container { width: min(100% - 34px, 560px); }
+        .nav { min-height: 66px; }
+        .nav-links { gap: 14px; font-size: 12px; }
+        .nav-links a:nth-child(2) { display: none; }
+        .nav-cta { padding: 8px 10px; }
+        .hero { padding: 70px 0 56px; }
+        .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+        .hero h1 { font-size: clamp(3.4rem, 16vw, 5.5rem); }
+        .hero-meta { margin-top: 34px; }
+        .theme-stage { min-height: 320px; }
+        .stage-orbit { width: 260px; height: 260px; }
+        .feature-grid { grid-template-columns: 1fr; }
+        .section { padding: 58px 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      }
     </style>
   </head>
   <body>
-    <main class="card">
-      <span class="pill">mdBook · Catppuccin Mocha</span>
-      <h1>Catbook Workspace</h1>
-      <p>A reusable workspace for turning GitHub repository documentation into themed static books.</p>
-      <p><a href="./template/">Open the Catppuccin mdBook</a></p>
-      <p><a href="https://github.com/kbongcawel-viatrm/catbook-workspace">View the repository</a></p>
+    <header class="site-header">
+      <nav class="container nav" aria-label="Main navigation">
+        <a class="brand" href="#home"><span class="brand-mark">C</span><span>CATBOOK WORKSPACE</span></a>
+        <div class="nav-links">
+          <a href="#workflow">How it works</a>
+          <a href="#template">The template</a>
+          <a class="nav-cta" href="https://github.com/kbongcawel-viatrm/catbook-workspace">GitHub</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="container hero-grid">
+          <div>
+            <div class="eyebrow"><span class="status-dot"></span> A reusable home for repository docs</div>
+            <h1>Books for<br><span>your code.</span></h1>
+            <h2>mdBook, shaped by Catppuccin.</h2>
+            <p class="hero-copy">Turn Markdown from your GitHub repositories into clear, searchable static books. Start with the shared template, make it yours, and publish with GitHub Pages.</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="./template/">Explore the book</a>
+              <a class="button button-link" href="https://github.com/kbongcawel-viatrm/catbook-workspace">View the source</a>
+            </div>
+            <div class="hero-meta"><span>mdBook 0.5.4</span><span>Four Catppuccin flavors</span><span>GitHub Actions deploy</span></div>
+          </div>
+          <div class="theme-stage" aria-label="Catppuccin book theme preview">
+            <div class="stage-orbit" aria-hidden="true"></div>
+            <article class="preview">
+              <div class="preview-top"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>your-repository · docs</span></div>
+              <div class="preview-content">
+                <div class="preview-kicker">A BOOK THAT FITS YOUR PROJECT</div>
+                <h3>Documentation,<br>with a little more color.</h3>
+                <p>One structure for setup guides, architecture notes, examples, and everything your repository needs to explain.</p>
+                <div class="flavors"><span class="flavor"><i></i>Latte</span><span class="flavor"><i></i>Frappé</span><span class="flavor"><i></i>Macchiato</span><span class="flavor"><i></i>Mocha</span></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="workflow">
+        <div class="container">
+          <div class="section-heading">
+            <div class="section-kicker">A repeatable workflow</div>
+            <h2>From repository to readable book.</h2>
+            <p class="section-intro">Keep the source close to the code, then build and publish a polished static guide whenever the repository changes.</p>
+          </div>
+          <div class="feature-grid">
+            <article class="feature"><div class="feature-mark">M</div><h3>Write in Markdown</h3><p>Organize chapters in mdBook and link them through a simple summary file.</p></article>
+            <article class="feature"><div class="feature-mark">C</div><h3>Make it Catppuccin</h3><p>Use the shared theme stylesheet and choose Latte, Frappé, Macchiato, or Mocha.</p></article>
+            <article class="feature"><div class="feature-mark">↗</div><h3>Publish as a static site</h3><p>Build and deploy the finished book to GitHub Pages with the included workflow.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="template">
+        <div class="container">
+          <div class="section-heading">
+            <div class="section-kicker">Start with the shared template</div>
+            <h2>A consistent first chapter.</h2>
+            <p class="section-intro">The template includes a working mdBook setup, theme choices, and the build structure used by this site.</p>
+          </div>
+          <a class="button button-primary" href="./template/">Open the template book</a>
+        </div>
+      </section>
     </main>
+
+    <footer class="container footer">Catbook Workspace · mdBook with Catppuccin</footer>
   </body>
 </html>

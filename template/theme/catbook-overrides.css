@@ -1,0 +1,68 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap");
+
+body {
+  font-family: "DM Sans", sans-serif;
+}
+
+.mocha {
+  --fg: #e6e9f4;
+  --sidebar-fg: #e6e9f4;
+  --inline-code-color: #e6e9f4;
+  --searchbar-fg: #e6e9f4;
+  --searchresults-header-fg: #e6e9f4;
+}
+
+.page h1,
+.page h2,
+.page h3,
+.page h4,
+.menu-title,
+#mdbook-sidebar .chapter-item {
+  font-family: "Manrope", sans-serif;
+}
+
+#mdbook-menu-bar {
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid color-mix(in srgb, var(--fg) 12%, transparent);
+}
+
+#mdbook-sidebar {
+  border-right: 1px solid color-mix(in srgb, var(--fg) 10%, transparent);
+}
+
+#mdbook-content {
+  line-height: 1.8;
+}
+
+#mdbook-content h1,
+#mdbook-content h2,
+#mdbook-content h3 {
+  letter-spacing: -0.035em;
+}
+
+#mdbook-content h1 {
+  color: var(--fg);
+  font-weight: 800;
+}
+
+#mdbook-content h2 {
+  margin-top: 2.4em;
+  font-weight: 750;
+}
+
+#mdbook-content p,
+#mdbook-content li {
+  color: color-mix(in srgb, var(--fg) 92%, var(--bg));
+}
+
+#mdbook-content blockquote {
+  border-radius: 0 10px 10px 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #mdbook-content a,
+  #mdbook-sidebar a {
+    transition: color 140ms ease;
+  }
+}
