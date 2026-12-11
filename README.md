@@ -1,17 +1,17 @@
-
+<a href="#none" >
 <div align="center" >
   <h3>Chatbook Workspace</h3><img width="99" height="99" alt="catbook-workspace" src="./assets/tech/official-catbook-ws-logo-colored-no-bg.png" /><br> 
 </div>
 <br>
+</a>
 
-<a href=#banner>
+<a href="#banner" >
   
 [![Build and deploy Catbook](https://github.com/kbongcawel-viatrm/catbook-workspace/actions/workflows/catbook-deploy.yml/badge.svg)](https://github.com/kbongcawel-viatrm/catbook-workspace/actions/workflows/catbook-deploy.yml)
 [![GitHub repository](https://img.shields.io/badge/GitHub-Repository-181717?logo=github&logoColor=white)](https://github.com/kbongcawel-viatrm/catbook-workspace)
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Live-222222?logo=githubpages&logoColor=white)](https://kbongcawel-viatrm.github.io/catbook-workspace/)
 
-
-  <img width="100%" alt="catbook-workspace" src="./assets/tech/banner.png" />
+<img width="100%" alt="catbook-workspace" src="./assets/tech/banner.png" />
   
 ![mdBook](https://img.shields.io/badge/mdBook-0.5.4-cba6f7?logo=rust&logoColor=white) ![Rust](https://img.shields.io/badge/Rust-CI%20Testing-DEA584?logo=rust&logoColor=white) ![Node.js](https://img.shields.io/badge/Node.js-Runtime-5FA04E?logo=nodedotjs&logoColor=white) ![pnpm](https://img.shields.io/badge/pnpm-10.28.0-F69220?logo=pnpm&logoColor=white) ![scss](https://img.shields.io/badge/scss-%20Compiler-CC6699?logo=sass&logoColor=white) ![Catppuccin](https://img.shields.io/badge/theme-Catppuccin-f5c2e7) ![GitHub Actions](https://img.shields.io/badge/CI%2FCD-GitHub%20Actions-2088FF?logo=githubactions&logoColor=white)
   
