@@ -53,8 +53,9 @@ jobs:
 
       - name: Assemble GitHub Pages site
         run: |
-          mkdir -p site/template
+          mkdir -p site/template site/assets
           cp index.html site/index.html
+          cp -a assets/. site/assets/
           cp -a template/book/. site/template/
           touch site/.nojekyll
 

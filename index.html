@@ -81,6 +81,14 @@
       .feature-mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; background: #cba6f71a; color: var(--mauve); font: 700 15px var(--display); }
       .feature h3 { margin: 17px 0 8px; font: 700 15px var(--display); }
       .feature p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+      .stack-rail { display: flex; gap: 12px; overflow-x: auto; padding: 4px 2px 16px; scroll-snap-type: x mandatory; scrollbar-color: var(--surface-border) var(--mantle); }
+      .stack-item { flex: 0 0 148px; min-height: 126px; display: flex; flex-direction: column; justify-content: space-between; padding: 16px; border: 1px solid var(--surface-border); border-radius: 13px; background: #181825a8; scroll-snap-align: start; }
+      .stack-icon { width: 30px; height: 30px; object-fit: contain; }
+      .stack-label { display: flex; flex-direction: column; gap: 4px; }
+      .stack-label strong { font: 700 13px var(--display); color: var(--text); }
+      .stack-label span { color: var(--subtle); font-size: 10px; }
+      .stack-item.is-core { border-color: #cba6f755; }
+      .stack-note { margin: 14px 0 0; color: var(--subtle); font-size: 11px; line-height: 1.7; }
       .footer { padding: 28px 0 40px; color: var(--subtle); font-size: 11px; }
       @media (max-width: 760px) {
         .container { width: min(100% - 34px, 560px); }
@@ -155,6 +163,26 @@
             <article class="feature"><div class="feature-mark">C</div><h3>Make it Catppuccin</h3><p>Use the shared theme stylesheet and choose Latte, Frappé, Macchiato, or Mocha.</p></article>
             <article class="feature"><div class="feature-mark">↗</div><h3>Publish as a static site</h3><p>Build and deploy the finished book to GitHub Pages with the included workflow.</p></article>
           </div>
+        </div>
+      </section>
+
+      <section class="section" id="stack">
+        <div class="container">
+          <div class="section-heading">
+            <div class="section-kicker">The tools behind the pages</div>
+            <h2>A small stack, room to grow.</h2>
+            <p class="section-intro">Rust-based mdBook renders the books; Handlebars shapes the page shell; Sass and Node.js build the Catppuccin stylesheet.</p>
+          </div>
+          <div class="stack-rail" role="list" aria-label="Catbook technology stack and related tools">
+            <div class="stack-item is-core" role="listitem"><img class="stack-icon" src="./assets/tech/rust.svg" alt="" loading="lazy"><div class="stack-label"><strong>Rust</strong><span>mdBook runtime</span></div></div>
+            <div class="stack-item is-core" role="listitem"><img class="stack-icon" src="./assets/tech/handlebarsdotjs.svg" alt="" loading="lazy"><div class="stack-label"><strong>Handlebars</strong><span>Page templates</span></div></div>
+            <div class="stack-item is-core" role="listitem"><img class="stack-icon" src="./assets/tech/sass.svg" alt="" loading="lazy"><div class="stack-label"><strong>Sass</strong><span>CSS preprocessor</span></div></div>
+            <div class="stack-item is-core" role="listitem"><img class="stack-icon" src="./assets/tech/nodedotjs.svg" alt="" loading="lazy"><div class="stack-label"><strong>Node.js</strong><span>Theme build tools</span></div></div>
+            <div class="stack-item" role="listitem"><img class="stack-icon" src="./assets/tech/eleventy.svg" alt="" loading="lazy"><div class="stack-label"><strong>Eleventy</strong><span>Related site generator</span></div></div>
+            <div class="stack-item" role="listitem"><img class="stack-icon" src="./assets/tech/liquid.svg" alt="" loading="lazy"><div class="stack-label"><strong>Liquid</strong><span>Related template language</span></div></div>
+            <div class="stack-item" role="listitem"><img class="stack-icon" src="./assets/tech/typescript.svg" alt="" loading="lazy"><div class="stack-label"><strong>TypeScript</strong><span>Related project language</span></div></div>
+          </div>
+          <p class="stack-note">The first four are used by this workspace. Eleventy, Liquid, and TypeScript are adjacent tools you can document with a Catbook, not dependencies of this repository.</p>
         </div>
       </section>
 
