@@ -71,16 +71,18 @@
 >
 >  <a href="#author"><img width="99" height="99" alt="tinker" src="https://github.com/kbongcawel-viatrm/shadow-fiend/blob/main/dev.png" /></a>
 >  
-> *"We have acquired a new skill! Let's maximize the usage of this repository and use it as template for creating web pages. This also will standardize the web > sites codes and technology stack."  - Tinker*
-> 
+> *"We have acquired a new skill! Let's maximize the usage of this repository and use it as template for creating web pages. This also will standardize the web sites codes and technology stack."  - Tinker*
+
 <br>
 
 
 # Prerequisites
 
-- Node.js and npm (for `npx`)
-- pnpm 10.28.0, pinned by this repository's `package.json` (or use the `npx` commands below)
-- The bundled `tools/mdbook` executable is Linux x86_64. On other platforms, install mdBook separately and replace `./tools/mdbook` with `mdbook` in the commands.
+> [!CAUTION]
+>
+> - Node.js and npm (for `npx`)
+> - pnpm 10.28.0, pinned by this repository's `package.json` (or use the `npx` commands below)
+> - The bundled `tools/mdbook` executable is Linux x86_64. On other platforms, install mdBook separately and replace `./tools/mdbook` with `mdbook` in the commands.
 
 # Build and preview the template
 
