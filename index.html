@@ -81,14 +81,23 @@
       .feature-mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; background: #cba6f71a; color: var(--mauve); font: 700 15px var(--display); }
       .feature h3 { margin: 17px 0 8px; font: 700 15px var(--display); }
       .feature p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
-      .stack-rail { display: flex; gap: 12px; overflow-x: auto; padding: 4px 2px 16px; scroll-snap-type: x mandatory; scrollbar-color: var(--surface-border) var(--mantle); }
-      .stack-item { flex: 0 0 148px; min-height: 126px; display: flex; flex-direction: column; justify-content: space-between; padding: 16px; border: 1px solid var(--surface-border); border-radius: 13px; background: #181825a8; scroll-snap-align: start; }
+      .stack-controls { display: flex; justify-content: flex-end; margin: -12px 0 10px; }
+      .stack-toggle { border: 1px solid var(--surface-border); border-radius: 8px; padding: 7px 10px; background: var(--mantle); color: var(--muted); font: 600 11px var(--body); cursor: pointer; }
+      .stack-toggle:hover { color: var(--text); border-color: var(--mauve); }
+      .stack-window { overflow: hidden; padding: 4px 0 16px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
+      .stack-track { display: flex; width: max-content; animation: stack-marquee 56s linear infinite; }
+      .stack-window:hover .stack-track,
+      .stack-window:focus-within .stack-track,
+      .stack-track.is-paused { animation-play-state: paused; }
+      .stack-group { display: flex; flex: none; gap: 12px; padding-right: 12px; }
+      .stack-item { flex: 0 0 148px; min-height: 126px; display: flex; flex-direction: column; justify-content: space-between; padding: 16px; border: 1px solid var(--surface-border); border-radius: 13px; background: #181825a8; }
       .stack-icon { width: 30px; height: 30px; object-fit: contain; }
       .stack-label { display: flex; flex-direction: column; gap: 4px; }
       .stack-label strong { font: 700 13px var(--display); color: var(--text); }
       .stack-label span { color: var(--subtle); font-size: 10px; }
       .stack-item.is-core { border-color: #cba6f755; }
       .stack-note { margin: 14px 0 0; color: var(--subtle); font-size: 11px; line-height: 1.7; }
+      @keyframes stack-marquee { to { transform: translateX(-50%); } }
       .footer { padding: 28px 0 40px; color: var(--subtle); font-size: 11px; }
       @media (max-width: 760px) {
         .container { width: min(100% - 34px, 560px); }
@@ -107,6 +116,8 @@
       }
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+        .stack-window { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+        .stack-track { animation: none; }
       }
     </style>
   </head>
@@ -173,14 +184,28 @@
             <h2>A small stack, room to grow.</h2>
             <p class="section-intro">Rust-based mdBook renders the books; Handlebars shapes the page shell; Sass and Node.js build the Catppuccin stylesheet.</p>
           </div>
-          <div class="stack-rail" role="list" aria-label="Catbook technology stack and related tools">
-            <div class="stack-item is-core" role="listitem"><img class="stack-icon" src="./assets/tech/rust.svg" alt="" loading="lazy"><div class="stack-label"><strong>Rust</strong><span>mdBook runtime</span></div></div>
-            <div class="stack-item is-core" role="listitem"><img class="stack-icon" src="./assets/tech/handlebarsdotjs.svg" alt="" loading="lazy"><div class="stack-label"><strong>Handlebars</strong><span>Page templates</span></div></div>
-            <div class="stack-item is-core" role="listitem"><img class="stack-icon" src="./assets/tech/sass.svg" alt="" loading="lazy"><div class="stack-label"><strong>Sass</strong><span>CSS preprocessor</span></div></div>
-            <div class="stack-item is-core" role="listitem"><img class="stack-icon" src="./assets/tech/nodedotjs.svg" alt="" loading="lazy"><div class="stack-label"><strong>Node.js</strong><span>Theme build tools</span></div></div>
-            <div class="stack-item" role="listitem"><img class="stack-icon" src="./assets/tech/eleventy.svg" alt="" loading="lazy"><div class="stack-label"><strong>Eleventy</strong><span>Related site generator</span></div></div>
-            <div class="stack-item" role="listitem"><img class="stack-icon" src="./assets/tech/liquid.svg" alt="" loading="lazy"><div class="stack-label"><strong>Liquid</strong><span>Related template language</span></div></div>
-            <div class="stack-item" role="listitem"><img class="stack-icon" src="./assets/tech/typescript.svg" alt="" loading="lazy"><div class="stack-label"><strong>TypeScript</strong><span>Related project language</span></div></div>
+          <div class="stack-controls"><button class="stack-toggle" type="button" aria-pressed="false">Pause slider</button></div>
+          <div class="stack-window" aria-label="Slow-moving technology stack icons">
+            <div class="stack-track" id="stack-track">
+              <div class="stack-group" role="list" aria-label="Technology stack">
+                <div class="stack-item is-core" role="listitem"><img class="stack-icon" src="./assets/tech/rust.svg" alt=""><div class="stack-label"><strong>Rust</strong><span>mdBook runtime</span></div></div>
+                <div class="stack-item is-core" role="listitem"><img class="stack-icon" src="./assets/tech/handlebarsdotjs.svg" alt=""><div class="stack-label"><strong>Handlebars</strong><span>Page templates</span></div></div>
+                <div class="stack-item is-core" role="listitem"><img class="stack-icon" src="./assets/tech/sass.svg" alt=""><div class="stack-label"><strong>Sass</strong><span>CSS preprocessor</span></div></div>
+                <div class="stack-item is-core" role="listitem"><img class="stack-icon" src="./assets/tech/nodedotjs.svg" alt=""><div class="stack-label"><strong>Node.js</strong><span>Theme build tools</span></div></div>
+                <div class="stack-item" role="listitem"><img class="stack-icon" src="./assets/tech/eleventy.svg" alt=""><div class="stack-label"><strong>Eleventy</strong><span>Related site generator</span></div></div>
+                <div class="stack-item" role="listitem"><img class="stack-icon" src="./assets/tech/liquid.svg" alt=""><div class="stack-label"><strong>Liquid</strong><span>Related template language</span></div></div>
+                <div class="stack-item" role="listitem"><img class="stack-icon" src="./assets/tech/typescript.svg" alt=""><div class="stack-label"><strong>TypeScript</strong><span>Related project language</span></div></div>
+              </div>
+              <div class="stack-group" aria-hidden="true">
+                <div class="stack-item is-core"><img class="stack-icon" src="./assets/tech/rust.svg" alt=""><div class="stack-label"><strong>Rust</strong><span>mdBook runtime</span></div></div>
+                <div class="stack-item is-core"><img class="stack-icon" src="./assets/tech/handlebarsdotjs.svg" alt=""><div class="stack-label"><strong>Handlebars</strong><span>Page templates</span></div></div>
+                <div class="stack-item is-core"><img class="stack-icon" src="./assets/tech/sass.svg" alt=""><div class="stack-label"><strong>Sass</strong><span>CSS preprocessor</span></div></div>
+                <div class="stack-item is-core"><img class="stack-icon" src="./assets/tech/nodedotjs.svg" alt=""><div class="stack-label"><strong>Node.js</strong><span>Theme build tools</span></div></div>
+                <div class="stack-item"><img class="stack-icon" src="./assets/tech/eleventy.svg" alt=""><div class="stack-label"><strong>Eleventy</strong><span>Related site generator</span></div></div>
+                <div class="stack-item"><img class="stack-icon" src="./assets/tech/liquid.svg" alt=""><div class="stack-label"><strong>Liquid</strong><span>Related template language</span></div></div>
+                <div class="stack-item"><img class="stack-icon" src="./assets/tech/typescript.svg" alt=""><div class="stack-label"><strong>TypeScript</strong><span>Related project language</span></div></div>
+              </div>
+            </div>
           </div>
           <p class="stack-note">The first four are used by this workspace. Eleventy, Liquid, and TypeScript are adjacent tools you can document with a Catbook, not dependencies of this repository.</p>
         </div>
@@ -199,5 +224,15 @@
     </main>
 
     <footer class="container footer">Catbook Workspace · mdBook with Catppuccin</footer>
+    <script>
+      const stackTrack = document.getElementById("stack-track");
+      const stackToggle = document.querySelector(".stack-toggle");
+      stackToggle.addEventListener("click", () => {
+        const paused = stackTrack.classList.toggle("is-paused");
+        stackToggle.setAttribute("aria-pressed", String(paused));
+        stackToggle.textContent = paused ? "Resume slider" : "Pause slider";
+      });
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) stackToggle.hidden = true;
+    </script>
   </body>
 </html>
