@@ -63,7 +63,7 @@ Reference style [link][1].
 
 Inline `code span in a` paragraph.
 
-```
+```text
 This
   is
     code

@@ -1,0 +1,45 @@
+name: mdBook checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.28.0
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Install mdBook binary
+        run: |
+          mkdir -p "$RUNNER_TEMP/mdbook"
+          curl --fail --location --silent --show-error \
+            https://github.com/rust-lang/mdBook/releases/download/v0.5.4/mdbook-v0.5.4-x86_64-unknown-linux-gnu.tar.gz \
+            | tar -xz --directory="$RUNNER_TEMP/mdbook"
+          echo "$RUNNER_TEMP/mdbook" >> "$GITHUB_PATH"
+
+      - name: Install theme dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build Catppuccin CSS
+        run: pnpm run build
+
+      - name: Build mdBook template
+        run: mdbook build template
+
+      - name: Test Rust code examples
+        run: mdbook test template

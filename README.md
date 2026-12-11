@@ -49,3 +49,7 @@ Build a selected book with `./tools/mdbook build <book-directory>`. mdBook write
 ## Theme development
 
 The Catppuccin CSS is generated from `src/catppuccin.scss` by the `build` script in `package.json`. Dependencies are pinned in `pnpm-lock.yaml`; generated `dist/` and installed `node_modules/` are ignored by Git.
+
+## GitHub Pages and CI
+
+`index.html` is a lightweight Catppuccin Mocha landing page for GitHub Pages. The `mdBook checks` GitHub Actions workflow installs the precompiled mdBook v0.5.4 Linux binary, builds the Catppuccin CSS and template, and runs `mdbook test template`. Rust is installed in CI because `mdbook test` invokes `rustdoc` for Rust code blocks.
