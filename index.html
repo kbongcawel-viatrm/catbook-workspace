@@ -161,6 +161,19 @@
       .stack-label span { color: var(--subtle); font-size: 10px; }
       .stack-item.is-core { border-color: var(--accent-border); }
       .stack-note { margin: 14px 0 0; color: var(--subtle); font-size: 11px; line-height: 1.7; }
+      .roadmap-layout { display: grid; grid-template-columns: minmax(170px, 250px) 1fr; align-items: center; gap: 34px; margin-top: 26px; }
+      .roadmap-mascot { position: relative; display: grid; place-items: center; min-height: 260px; }
+      .roadmap-mascot::before, .roadmap-mascot::after { content: ""; position: absolute; border: 1px solid var(--accent-border); border-radius: 50%; pointer-events: none; }
+      .roadmap-mascot::before { width: 210px; height: 210px; }
+      .roadmap-mascot::after { width: 246px; height: 246px; border-color: var(--orbit-ring); }
+      .roadmap-mascot img { position: relative; z-index: 1; display: block; width: min(88%, 205px); max-height: 240px; object-fit: contain; }
+      .roadmap-messages { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+      .roadmap-message { position: relative; min-height: 142px; padding: 19px; border: 1px solid var(--surface-border); border-radius: 16px 16px 16px 5px; background: var(--feature-bg); }
+      .roadmap-message::before { content: ""; position: absolute; left: -5px; bottom: 18px; width: 9px; height: 9px; border-left: 1px solid var(--surface-border); border-bottom: 1px solid var(--surface-border); background: var(--feature-bg); transform: rotate(45deg); }
+      .roadmap-message .message-number { display: inline-grid; width: 27px; height: 27px; place-items: center; margin-bottom: 12px; border: 1px solid var(--accent-border); border-radius: 50%; background: var(--accent-tint); color: var(--mauve); font: 700 11px var(--display); }
+      .roadmap-message h3 { margin: 0 0 7px; font: 700 14px var(--display); }
+      .roadmap-message p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+      .roadmap-caption { margin: 0 0 0 4px; color: var(--subtle); font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
       @keyframes stack-marquee { to { transform: translateX(-50%); } }
       .footer { padding: 28px 0 40px; color: var(--subtle); font-size: 11px; }
       @media (max-width: 760px) {
@@ -177,6 +190,14 @@
         .stage-orbit { width: 260px; height: 260px; }
         .workflow-overview { grid-template-columns: 1fr; gap: 14px; text-align: center; }
         .workflow-overview img { width: min(58%, 190px); margin-inline: auto; }
+        .roadmap-layout { grid-template-columns: 1fr; gap: 16px; }
+        .roadmap-mascot { min-height: 210px; }
+        .roadmap-mascot img { width: min(58%, 170px); max-height: 195px; }
+        .roadmap-mascot::before { width: 175px; height: 175px; }
+        .roadmap-mascot::after { width: 205px; height: 205px; }
+        .roadmap-messages { grid-template-columns: 1fr; }
+        .roadmap-message { min-height: 0; }
+        .roadmap-message::before { display: none; }
         .section-brand { gap: 18px; padding: 16px; }
         .section-brand img { width: min(100%, 170px); }
         .section-brand .section-brand-icon { width: 60px; }
@@ -344,9 +365,39 @@
       <section class="section" id="template">
         <div class="container">
           <div class="section-heading">
-            <div class="section-kicker">Start with the shared template</div>
-            <h2>A consistent first chapter.</h2>
-            <p class="section-intro">The template includes a working mdBook setup, theme choices, and the build structure used by this site.</p>
+            <div class="section-kicker">Where the workspace is heading</div>
+            <h2>Future roadmap.</h2>
+            <p class="section-intro">A practical path for reusing the workspace, tailoring each book, evolving the theme, and automating publication.</p>
+          </div>
+          <div class="roadmap-layout">
+            <div class="roadmap-mascot">
+              <img src="./assets/tech/06-tinker-color-icon-only.png" alt="Tinker presenting the Catbook Workspace roadmap">
+            </div>
+            <div>
+              <p class="roadmap-caption">Tinker explains the next steps</p>
+              <div class="roadmap-messages">
+                <article class="roadmap-message">
+                  <span class="message-number">01</span>
+                  <h3>Reuse the shared template</h3>
+                  <p>Start new repository documentation from the reusable <code>template/</code> book structure.</p>
+                </article>
+                <article class="roadmap-message">
+                  <span class="message-number">02</span>
+                  <h3>Make each book yours</h3>
+                  <p>Replace sample chapters, update <code>SUMMARY.md</code>, and set the book title, author, repository links, and deployment hostname.</p>
+                </article>
+                <article class="roadmap-message">
+                  <span class="message-number">03</span>
+                  <h3>Keep improving the theme</h3>
+                  <p>Develop the Catppuccin stylesheet from <code>src/catppuccin.scss</code> and retain the four-flavor theme picker.</p>
+                </article>
+                <article class="roadmap-message">
+                  <span class="message-number">04</span>
+                  <h3>Build, test, and publish</h3>
+                  <p>Continue the GitHub Actions workflow for CSS and book builds, documentation tests, and static-site publication.</p>
+                </article>
+              </div>
+            </div>
           </div>
           <div class="section-brand" aria-label="Catbook template branding">
             <img src="./assets/tech/official-catbook-ws-logo-dark.png" alt="Catbook Workspace logo">
