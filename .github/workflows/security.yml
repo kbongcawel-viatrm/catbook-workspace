@@ -11,10 +11,6 @@ on:
 permissions:
   contents: read
 
-# The repository uses Git's SHA-256 object format.
-env:
-  GIT_DEFAULT_HASH: sha256
-
 jobs:
   secrets:
     name: Scan for leaked secrets
@@ -22,8 +18,11 @@ jobs:
     steps:
       - name: Check out pull request head and full history
         uses: actions/checkout@v5
+        env:
+          # This repository uses Git's SHA-256 object format.
+          GIT_DEFAULT_HASH: sha256
         with:
-          # Avoid the synthetic pull-request merge ref; Gitleaks scans the PR head commit.
+          # Use the branch ref rather than GitHub's synthetic PR merge ref.
           ref: ${{ github.event.pull_request.head.ref || github.ref_name }}
           fetch-depth: 0
 
@@ -38,6 +37,9 @@ jobs:
     steps:
       - name: Check out pull request head
         uses: actions/checkout@v5
+        env:
+          # The repository uses Git's SHA-256 object format.
+          GIT_DEFAULT_HASH: sha256
         with:
           ref: ${{ github.event.pull_request.head.ref || github.ref_name }}
 
