@@ -36,11 +36,12 @@ If the bundled mdBook executable is not compatible with your platform, install m
 
 ## Pull request requirements
 
-Every pull request must pass these GitHub Actions checks:
+Every pull request must pass at least these three GitHub Actions checks:
 
-- **Pre-commit** — repository-wide pre-commit hooks.
-- **Scan for leaked secrets** — Gitleaks.
-- **Scan dependencies and repository files** — Trivy vulnerability, secret, and misconfiguration scan.
-- **build** — Catppuccin CSS build, mdBook build, and Rust documentation tests.
+1. **Scan for leaked secrets** — Gitleaks scans the repository history for exposed credentials and secrets.
+2. **Scan dependencies and repository files** — Trivy scans for vulnerabilities, secrets, and misconfigurations.
+3. **build** — runs the project build commands, including the Catppuccin CSS build, mdBook build, and Rust documentation tests.
 
-The repository's default-branch protection must mark these checks as required. A pull request must not be merged while any required check is failing, pending, or missing. Do not bypass security findings; fix the issue or document and review a narrowly scoped, justified exception.
+The **Pre-commit** job is an additional code-quality gate. Contributors must also run `pre-commit run --all-files` locally before submitting or updating a pull request.
+
+The repository's default-branch protection must mark the three checks above as required. A pull request must not be merged while any required check is failing, pending, or missing. Do not bypass security findings; fix the issue or document and review a narrowly scoped, justified exception.
