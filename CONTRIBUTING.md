@@ -19,7 +19,7 @@ Run the same hooks used by CI before opening or updating a pull request:
 pre-commit run --all-files
 ```
 
-The hooks check whitespace, file endings, YAML/JSON/TOML syntax, merge-conflict markers, case collisions, private-key material, symlinks, and line endings.
+The hooks check whitespace, file endings, YAML/JSON/TOML syntax, merge-conflict markers, case collisions, private-key material, and line endings.
 
 ## Build and test
 
