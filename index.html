@@ -132,6 +132,7 @@
       .section-brand { display: flex; justify-content: center; align-items: center; gap: 28px; margin: 0 0 34px; padding: 20px; border: 1px solid var(--surface-border); border-radius: 16px; background: var(--feature-bg); }
       .section-brand img { display: block; width: min(100%, 230px); max-height: 82px; object-fit: contain; }
       .section-brand .section-brand-icon { width: 76px; max-height: 76px; }
+      .pipeline-kicker { margin: 8px 0 16px; }
       .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
       .feature { min-height: 172px; padding: 21px; border: 1px solid var(--surface-border); border-radius: 14px; background: var(--feature-bg); }
       .feature-mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; background: var(--accent-tint); color: var(--mauve); font: 700 15px var(--display); }
@@ -242,10 +243,11 @@
             <img src="./assets/tech/official-catbook-ws-text-dark.webp" alt="Catbook Workspace">
             <img class="section-brand-icon" src="./assets/tech/05-catbook-purple-icon-only.png" alt="Catbook icon">
           </div>
+          <div class="section-kicker pipeline-kicker">Target CI/CD pipeline</div>
           <div class="feature-grid">
-            <article class="feature"><div class="feature-mark">M</div><h3>Write in Markdown</h3><p>Organize chapters in mdBook and link them through a simple summary file.</p></article>
-            <article class="feature"><div class="feature-mark">C</div><h3>Make it Catppuccin</h3><p>Use the shared theme stylesheet and choose Latte, Frappé, Macchiato, or Mocha.</p></article>
-            <article class="feature"><div class="feature-mark">↗</div><h3>Publish as a static site</h3><p>Build and deploy the finished book to GitHub Pages with the included workflow.</p></article>
+            <article class="feature"><div class="feature-mark">01</div><h3>Push to GitHub</h3><p>Develop locally, commit the changes, and push them to the GitHub repository. A push or pull request triggers the automated pipeline.</p></article>
+            <article class="feature"><div class="feature-mark">02</div><h3>Continuous Integration (CI)</h3><p>GitHub Actions builds and tests the site, then runs security checks for leaked secrets, vulnerable dependencies, and repository misconfigurations. Only changes that pass the required checks should move forward.</p></article>
+            <article class="feature"><div class="feature-mark">03</div><h3>Continuous Deployment (CD)</h3><p>After the CI gates pass, the deployment stage publishes the static site through Cloudflare Pages, with the content hosted on Cloudflare R2 to reduce the exposed attack surface.</p></article>
           </div>
         </div>
       </section>
