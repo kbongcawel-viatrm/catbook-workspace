@@ -11,6 +11,10 @@ on:
 permissions:
   contents: read
 
+# The repository uses Git's SHA-256 object format.
+env:
+  GIT_DEFAULT_HASH: sha256
+
 jobs:
   secrets:
     name: Scan for leaked secrets
@@ -32,8 +36,10 @@ jobs:
     name: Scan dependencies and repository files
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository
+      - name: Check out pull request head
         uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
 
       - name: Scan with Trivy
         uses: aquasecurity/trivy-action@v0.36.0
