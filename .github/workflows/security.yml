@@ -19,8 +19,8 @@ jobs:
       - name: Check out pull request head and full history
         uses: actions/checkout@v5
         env:
-          # This repository uses Git's SHA-256 object format.
-          GIT_DEFAULT_HASH: sha256
+          # Use Git's SHA-1 object format for runner compatibility.
+          GIT_DEFAULT_HASH: sha1
         with:
           # Use the branch ref rather than GitHub's synthetic PR merge ref.
           ref: ${{ github.event.pull_request.head.ref || github.ref_name }}
@@ -38,8 +38,8 @@ jobs:
       - name: Check out pull request head
         uses: actions/checkout@v5
         env:
-          # The repository uses Git's SHA-256 object format.
-          GIT_DEFAULT_HASH: sha256
+          # Use Git's SHA-1 object format for runner compatibility.
+          GIT_DEFAULT_HASH: sha1
         with:
           ref: ${{ github.event.pull_request.head.ref || github.ref_name }}
 
