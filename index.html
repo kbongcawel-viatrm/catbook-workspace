@@ -132,6 +132,8 @@
       .section-brand { display: flex; justify-content: center; align-items: center; gap: 28px; margin: 0 0 34px; padding: 20px; border: 1px solid var(--surface-border); border-radius: 16px; background: var(--feature-bg); }
       .section-brand img { display: block; width: min(100%, 230px); max-height: 82px; object-fit: contain; }
       .section-brand .section-brand-icon { width: 76px; max-height: 76px; }
+      .stack-brand { justify-content: flex-start; width: fit-content; max-width: 100%; margin: 0 0 24px; padding: 14px 20px; }
+      .stack-brand img:not(.section-brand-icon) { width: min(100%, 210px); max-height: 64px; }
       .pipeline-kicker { margin: 8px 0 10px; }
       .pipeline-summary { max-width: 720px; margin: 0 0 22px; color: var(--muted); font-size: 13px; line-height: 1.75; }
       .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
@@ -305,8 +307,12 @@
         <div class="container">
           <div class="section-heading">
             <div class="section-kicker">The tools behind the pages</div>
-            <h2>A small stack, room to grow.</h2>
-            <p class="section-intro">Rust-based mdBook renders the books; Handlebars shapes the page shell; Sass and Node.js build the Catppuccin stylesheet.</p>
+            <h2>Modern web architecture with less attack surface</h2>
+            <p class="section-intro">A compact, static-first stack keeps runtime services and exposed endpoints to a minimum while making the site fast to build, serve, and maintain.</p>
+          </div>
+          <div class="section-brand stack-brand" aria-label="Catbook Workspace branding">
+            <img class="section-brand-icon" src="./assets/tech/05-catbook-purple-icon-only.png" alt="Catbook purple cat icon">
+            <img src="./assets/tech/official-catbook-ws-logo-colored-no-bg.png" alt="Catbook Workspace logo">
           </div>
           <div class="stack-controls"><button class="stack-toggle" type="button" aria-pressed="false">Pause slider</button></div>
           <div class="stack-window" aria-label="Slow-moving technology stack icons">
@@ -331,7 +337,7 @@
               </div>
             </div>
           </div>
-          <p class="stack-note">The first four are used by this workspace. Eleventy, Liquid, and TypeScript are adjacent tools you can document with a Catbook, not dependencies of this repository.</p>
+          <p class="stack-note">Rust powers mdBook, Handlebars renders reusable page templates, and Sass with Node.js builds the theme. The result is a static site: pages are generated ahead of time and served as files, avoiding a heavyweight application server and reducing the number of services that need to be exposed and maintained. Eleventy, Liquid, and TypeScript are related tools, not dependencies of this workspace.</p>
         </div>
       </section>
 
