@@ -126,6 +126,9 @@
       .contact-content h2 { margin: 14px 0; font: 800 clamp(2rem, 4vw, 3.25rem)/1.1 var(--display); letter-spacing: -.055em; }
       .contact-content p { max-width: 560px; margin: 0 auto 26px; color: var(--muted); font-size: 14px; line-height: 1.8; }
       .contact-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+      .section-brand { display: flex; justify-content: center; align-items: center; gap: 28px; margin: 0 0 34px; padding: 20px; border: 1px solid var(--surface-border); border-radius: 16px; background: var(--feature-bg); }
+      .section-brand img { display: block; width: min(100%, 230px); max-height: 82px; object-fit: contain; }
+      .section-brand .section-brand-icon { width: 76px; max-height: 76px; }
       .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
       .feature { min-height: 172px; padding: 21px; border: 1px solid var(--surface-border); border-radius: 14px; background: var(--feature-bg); }
       .feature-mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; background: var(--accent-tint); color: var(--mauve); font: 700 15px var(--display); }
@@ -161,6 +164,9 @@
         .hero-meta { margin-top: 34px; }
         .theme-stage { min-height: 320px; }
         .stage-orbit { width: 260px; height: 260px; }
+        .section-brand { gap: 18px; padding: 16px; }
+        .section-brand img { width: min(100%, 170px); }
+        .section-brand .section-brand-icon { width: 60px; }
         .feature-grid { grid-template-columns: 1fr; }
         .section { padding: 58px 0; }
       }
@@ -225,6 +231,10 @@
             <h2>From repository to readable book.</h2>
             <p class="section-intro">Keep the source close to the code, then build and publish a polished static guide whenever the repository changes.</p>
           </div>
+          <div class="section-brand" aria-label="Catbook Workspace branding">
+            <img src="./assets/tech/official-catbook-ws-text-dark.webp" alt="Catbook Workspace">
+            <img class="section-brand-icon" src="./assets/tech/05-catbook-purple-icon-only.png" alt="Catbook icon">
+          </div>
           <div class="feature-grid">
             <article class="feature"><div class="feature-mark">M</div><h3>Write in Markdown</h3><p>Organize chapters in mdBook and link them through a simple summary file.</p></article>
             <article class="feature"><div class="feature-mark">C</div><h3>Make it Catppuccin</h3><p>Use the shared theme stylesheet and choose Latte, Frappé, Macchiato, or Mocha.</p></article>
@@ -273,6 +283,10 @@
             <div class="section-kicker">Start with the shared template</div>
             <h2>A consistent first chapter.</h2>
             <p class="section-intro">The template includes a working mdBook setup, theme choices, and the build structure used by this site.</p>
+          </div>
+          <div class="section-brand" aria-label="Catbook template branding">
+            <img src="./assets/tech/official-catbook-ws-logo-dark.png" alt="Catbook Workspace logo">
+            <img class="section-brand-icon" src="./assets/tech/04-catbook-monochrome-icon-only.png" alt="Catbook monochrome icon">
           </div>
           <a class="button button-primary" href="./template/">Open the template book</a>
         </div>
