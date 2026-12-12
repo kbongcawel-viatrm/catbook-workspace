@@ -150,6 +150,10 @@
       .workflow-overview { display: grid; grid-template-columns: minmax(140px, 220px) 1fr; align-items: center; gap: 30px; max-width: 900px; margin: 18px 0 30px; }
       .workflow-overview img { display: block; width: 100%; max-height: 210px; object-fit: contain; }
       .workflow-overview .section-intro { max-width: none; margin: 0; font-size: 15px; }
+      .workflow-overview blockquote { position: relative; margin: 0; padding: 28px 30px 28px 34px; border-left: 4px solid var(--mauve); border-radius: 0 16px 16px 0; background: var(--feature-bg); color: var(--text); font: 600 clamp(16px, 1.55vw, 20px)/1.8 var(--display); }
+      .workflow-overview blockquote::before { content: "“"; position: absolute; top: -9px; left: 12px; color: var(--mauve); font: 700 58px/1 Georgia, serif; opacity: .85; }
+      .workflow-overview blockquote p { margin: 0; }
+      .workflow-overview blockquote cite { display: block; margin-top: 14px; color: var(--subtle); font: 700 10px/1.5 var(--display); letter-spacing: .12em; text-transform: uppercase; font-style: normal; }
       .section-brand { display: flex; justify-content: center; align-items: center; gap: 28px; margin: 0 0 34px; padding: 20px; border: 1px solid var(--surface-border); border-radius: 16px; background: var(--feature-bg); }
       .section-brand img { display: block; width: min(100%, 230px); max-height: 82px; object-fit: contain; }
       .section-brand .section-brand-icon { width: 76px; max-height: 76px; }
@@ -294,7 +298,10 @@
             <div class="section-kicker">A repeatable workflow</div>
             <div class="workflow-overview">
               <img src="./assets/tech/06-tinker-color-icon-only.png" alt="Tinker mascot">
-              <p class="section-intro">This repository is a template for creating static web pages. Its architecture lets us reuse the same template across static web development projects. With templated code and reusable workflows, we keep implementations consistent across deployments. Maintenance is also easier because the same codebase is maintained across all deployments.</p>
+              <blockquote class="workflow-quote">
+                <p>This repository is a template for creating static web pages. Its architecture lets us reuse the same template across static web development projects. With templated code and reusable workflows, we keep implementations consistent across deployments. Maintenance is also easier because the same codebase is maintained across all deployments.</p>
+                <cite>From the project overview</cite>
+              </blockquote>
             </div>
           </div>
           <div class="section-brand" aria-label="Catbook Workspace branding">
