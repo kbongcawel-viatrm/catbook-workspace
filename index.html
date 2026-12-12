@@ -143,7 +143,7 @@
       .site-footer { border-top: 1px solid var(--surface-border); background: var(--mantle); }
       .site-footer-inner { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 30px; min-height: 104px; }
       .footer-brand { display: inline-flex; align-items: center; gap: 13px; color: var(--text); font: 800 12px var(--display); letter-spacing: .04em; text-decoration: none; }
-      .footer-brand-mark { display: grid; width: 48px; height: 48px; place-items: center; border-radius: 15px; background: var(--accent-tint); color: var(--mauve); font: 900 22px var(--display); }
+      .footer-brand-mark { display: block; width: 48px; height: 48px; flex: 0 0 48px; border-radius: 15px; object-fit: contain; }\n      .linkedin-button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; }\n      .linkedin-icon { display: block; width: 19px; height: 19px; flex: 0 0 19px; }
       .footer-copyright, .footer-top { color: var(--subtle); font-size: 11px; }
       .footer-top { font-weight: 700; text-decoration: none; white-space: nowrap; }
       .footer-top:hover { color: var(--mauve); }
@@ -444,7 +444,7 @@
             <div class="section-kicker">05 / Have a project in mind?</div>
             <h2>Let's make<br><em>it happen.</em></h2>
             <p>Interested in reusable documentation, static-site architecture, or DevOps automation? Get in touch and let's start a conversation.</p>
-            <a class="button button-primary" href="https://www.linkedin.com/in/kimagustin22/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn <span aria-hidden="true">↗</span></a>
+            <a class="button button-primary linkedin-button" href="https://www.linkedin.com/in/kimagustin22/" target="_blank" rel="noopener noreferrer"><svg class="linkedin-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.35V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM6.114 9H2.56v11.452h3.554V9z"/></svg><span>Connect on LinkedIn</span><span aria-hidden="true">↗</span></a>
           </div>
           <aside class="contact-card" aria-label="Contact links">
             <div class="contact-card-top">
@@ -473,7 +473,7 @@
     <footer class="site-footer">
       <div class="container site-footer-inner">
         <a class="footer-brand" href="#home" aria-label="Catbook Workspace home">
-          <span class="footer-brand-mark" aria-hidden="true">C.</span>
+          <img class="footer-brand-mark" src="./assets/tech/05-catbook-purple-icon-only.png" alt="">
           <span>CATBOOK WORKSPACE</span>
         </a>
         <span class="footer-copyright">© <span id="footer-year">2026</span> Catbook Workspace. Built with care.</span>
