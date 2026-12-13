@@ -17,10 +17,12 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Initialize SHA-256 Git repository
-        run: git init --object-format=sha256 "$GITHUB_WORKSPACE"
-
-      - uses: actions/checkout@v5
+      - name: Check out repository using SHA-256 object format
+        uses: actions/checkout@v5
+        env:
+          # actions/checkout initializes the repository itself; set the
+          # default object format in its environment so that init uses SHA-256.
+          GIT_DEFAULT_HASH: sha256
 
       - uses: actions/setup-node@v4
         with:
