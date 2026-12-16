@@ -160,6 +160,21 @@
         overflow: hidden;
         background: transparent;
       }
+      .roadmap-brand-icon {
+        display: block;
+        width: min(100%, 150px);
+        max-height: 96px;
+        object-fit: contain;
+      }
+      @media (max-width: 760px) {
+        .roadmap-brand { min-height: 92px; margin-bottom: 26px; padding: 14px; }
+        .roadmap-brand-icon { width: min(100%, 120px); max-height: 80px; }
+      }
+      .roadmap-brand {
+        min-height: 108px;
+        overflow: hidden;
+        background: transparent;
+      }
       .roadmap-brand-video {
         display: block;
         width: min(100%, 300px);
@@ -457,9 +472,7 @@
             </div>
           </div>
           <div class="section-brand roadmap-brand" aria-label="Catbook template branding">
-            <video class="roadmap-brand-video" autoplay muted loop playsinline preload="metadata" aria-label="Animated Catbook purple logo">
-              <source src="./assets/tech/logo-hop-transparent.mov" type="video/quicktime">
-            </video>
+            <img class="section-brand-icon roadmap-brand-icon" src="./assets/tech/05-catbook-purple-icon-only.png" alt="Catbook purple cat icon">
           </div>
         </div>
       </section>
