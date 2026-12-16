@@ -156,19 +156,26 @@
       .section-brand .section-brand-icon { width: 76px; max-height: 76px; }
       .section-brand img:only-child { width: min(100%, 230px); }
       .roadmap-brand {
-        min-height: 108px;
+        width: 100%;
+        min-height: 0;
+        margin-bottom: 34px;
+        padding: 0;
+        aspect-ratio: 16 / 9;
         overflow: hidden;
-        background: transparent;
+        background: var(--feature-bg);
       }
-      .roadmap-brand-icon {
+      .roadmap-brand-video {
         display: block;
-        width: min(100%, 150px);
-        max-height: 96px;
-        object-fit: contain;
+        width: 100%;
+        height: 100%;
+        min-height: 220px;
+        border: 0;
+        border-radius: 15px;
+        background: #111;
       }
       @media (max-width: 760px) {
-        .roadmap-brand { min-height: 92px; margin-bottom: 26px; padding: 14px; }
-        .roadmap-brand-icon { width: min(100%, 120px); max-height: 80px; }
+        .roadmap-brand { min-height: 0; margin-bottom: 26px; padding: 0; aspect-ratio: 16 / 9; }
+        .roadmap-brand-video { min-height: 190px; }
       }
       .roadmap-brand {
         min-height: 108px;
@@ -186,8 +193,14 @@
         .roadmap-brand { min-height: 92px; margin-bottom: 26px; padding: 14px; }
         .roadmap-brand-video { width: min(100%, 240px); max-height: 100px; }
       }
-      .stack-brand { justify-content: flex-start; width: fit-content; max-width: 100%; margin: 0 0 24px; padding: 14px 20px; }
-      .stack-brand img:not(.section-brand-icon) { width: min(100%, 210px); max-height: 64px; }
+      .stack-intro-row { display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: center; gap: 26px; margin: 0 0 26px; }
+      .stack-intro-logo { display: block; width: 100%; max-width: 112px; height: auto; object-fit: contain; }
+      .stack-intro-row .section-heading { margin: 0; }
+      .stack-intro-row .section-heading h2 { margin-top: 12px; }
+      @media (max-width: 760px) {
+        .stack-intro-row { grid-template-columns: 82px minmax(0, 1fr); gap: 16px; margin-bottom: 22px; }
+        .stack-intro-logo { max-width: 82px; }
+      }
       .pipeline-kicker { margin: 8px 0 10px; }
       .pipeline-summary { max-width: 720px; margin: 0 0 22px; color: var(--muted); font-size: 13px; line-height: 1.75; }
       .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
@@ -396,13 +409,13 @@
 
       <section class="section" id="stack">
         <div class="container">
-          <div class="section-heading">
-            <div class="section-kicker">The tools behind the pages</div>
-            <h2>Modern web architecture with less attack surface</h2>
-            <p class="section-intro">A compact, static-first stack keeps runtime services and exposed endpoints to a minimum while making the site fast to build, serve, and maintain.</p>
-          </div>
-          <div class="section-brand stack-brand" aria-label="Catbook Workspace branding">
-            <img class="section-brand-icon" src="./assets/tech/05-catbook-purple-icon-only.png" alt="Catbook purple cat icon">
+          <div class="stack-intro-row">
+            <img class="stack-intro-logo" src="./assets/tech/05-catbook-purple-icon-only.png" alt="Catbook purple cat logo">
+            <div class="section-heading">
+              <div class="section-kicker">The tools behind the pages</div>
+              <h2>Modern web architecture with less attack surface</h2>
+              <p class="section-intro">A compact, static-first stack keeps runtime services and exposed endpoints to a minimum while making the site fast to build, serve, and maintain.</p>
+            </div>
           </div>
           <div class="stack-controls"><button class="stack-toggle" type="button" aria-pressed="false">Pause slider</button></div>
           <div class="stack-window" aria-label="Slow-moving technology stack icons">
@@ -471,8 +484,15 @@
               </div>
             </div>
           </div>
-          <div class="section-brand roadmap-brand" aria-label="Catbook template branding">
-            <img class="section-brand-icon roadmap-brand-icon" src="./assets/tech/05-catbook-purple-icon-only.png" alt="Catbook purple cat icon">
+          <div class="section-brand roadmap-brand" aria-label="Catbook Workspace featured video">
+            <iframe
+              class="roadmap-brand-video"
+              src="https://drive.google.com/file/d/1wWCn7eqFV7b7u7pJ3n91IYwwzp-5rYP0/preview"
+              title="Catbook Workspace featured video"
+              allow="autoplay; encrypted-media; picture-in-picture"
+              allowfullscreen
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"></iframe>
           </div>
         </div>
       </section>
@@ -489,7 +509,7 @@
           <aside class="contact-card" aria-label="Contact links">
             <div class="contact-card-top">
               <img class="contact-brand-art" src="./assets/tech/footer-connect-meow.webp" alt="Purple cat mascot saying Connect meow?">
-              <img class="contact-portrait" src="./assets/tech/footer-portrait.webp" alt="Portrait">
+              <img class="contact-portrait" src="./assets/tech/unnamed.jpg" alt="Portrait">
             </div>
             <h3>Let's connect</h3>
             <p>Find me on the platforms below.</p>
