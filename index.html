@@ -186,8 +186,8 @@
       .stack-item.is-core { border-color: var(--accent-border); }
       .stack-note { margin: 14px 0 0; color: var(--subtle); font-size: 11px; line-height: 1.7; }
       #template { position: relative; isolation: isolate; overflow: hidden; }
-      #template::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--base) 94%, transparent), color-mix(in srgb, var(--base) 82%, transparent)), linear-gradient(0deg, color-mix(in srgb, var(--base) 90%, transparent), color-mix(in srgb, var(--base) 72%, transparent)); pointer-events: none; }
-      #template > .roadmap-video { position: absolute; z-index: -2; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; opacity: .42; pointer-events: none; }
+      #template::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--base) 42%, transparent), color-mix(in srgb, var(--base) 28%, transparent)), linear-gradient(0deg, color-mix(in srgb, var(--base) 38%, transparent), color-mix(in srgb, var(--base) 22%, transparent)); pointer-events: none; }
+      #template > .roadmap-video { position: absolute; z-index: -2; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; opacity: .82; pointer-events: none; }
       #template > .container { position: relative; z-index: 1; }
       .roadmap-layout { display: grid; grid-template-columns: minmax(170px, 250px) 1fr; align-items: center; gap: 34px; margin-top: 26px; }
       .roadmap-mascot { position: relative; display: grid; place-items: center; min-height: 260px; }
@@ -246,7 +246,6 @@
       }
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
-        .hero-video { display: none; }
         .stack-window { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
         .stack-track { animation: none; }
       }
@@ -268,7 +267,7 @@
 
     <main>
       <section class="hero" id="home">
-        <video class="hero-video" autoplay muted loop playsinline aria-hidden="true" tabindex="-1">
+        <video class="hero-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1">
           <source src="./assets/tech/bg-b.mp4" type="video/mp4">
         </video>
         <div class="container hero-grid">
@@ -478,17 +477,16 @@
     </main>
 
     <script>
-      const heroVideo = document.querySelector(".hero-video");
-      if (heroVideo) heroVideo.playbackRate = 2.0;
-
-      const roadmapVideo = document.querySelector(".roadmap-video");
-      if (roadmapVideo) {
-        const setRoadmapPlaybackRate = () => {
-          roadmapVideo.playbackRate = 0.5;
+      document.querySelectorAll(".hero-video, .roadmap-video").forEach((video) => {
+        const setPlaybackRate = () => {
+          video.playbackRate = 0.5;
         };
-        setRoadmapPlaybackRate();
-        roadmapVideo.addEventListener("loadedmetadata", setRoadmapPlaybackRate);
-      }
+        setPlaybackRate();
+        video.addEventListener("loadedmetadata", setPlaybackRate);
+        video.addEventListener("ratechange", () => {
+          if (video.playbackRate !== 0.5) setPlaybackRate();
+        });
+      });
     </script>
 
     <footer class="site-footer">
