@@ -246,7 +246,6 @@
       }
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
-        .hero-video { display: none; }
         .stack-window { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
         .stack-track { animation: none; }
       }
@@ -268,7 +267,7 @@
 
     <main>
       <section class="hero" id="home">
-        <video class="hero-video" autoplay muted loop playsinline aria-hidden="true" tabindex="-1">
+        <video class="hero-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1">
           <source src="./assets/tech/bg-b.mp4" type="video/mp4">
         </video>
         <div class="container hero-grid">
@@ -478,17 +477,16 @@
     </main>
 
     <script>
-      const heroVideo = document.querySelector(".hero-video");
-      if (heroVideo) heroVideo.playbackRate = 2.0;
-
-      const roadmapVideo = document.querySelector(".roadmap-video");
-      if (roadmapVideo) {
-        const setRoadmapPlaybackRate = () => {
-          roadmapVideo.playbackRate = 0.5;
+      document.querySelectorAll(".hero-video, .roadmap-video").forEach((video) => {
+        const setPlaybackRate = () => {
+          video.playbackRate = 0.5;
         };
-        setRoadmapPlaybackRate();
-        roadmapVideo.addEventListener("loadedmetadata", setRoadmapPlaybackRate);
-      }
+        setPlaybackRate();
+        video.addEventListener("loadedmetadata", setPlaybackRate);
+        video.addEventListener("ratechange", () => {
+          if (video.playbackRate !== 0.5) setPlaybackRate();
+        });
+      });
     </script>
 
     <footer class="site-footer">
