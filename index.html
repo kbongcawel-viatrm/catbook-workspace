@@ -157,41 +157,26 @@
       .section-brand img:only-child { width: min(100%, 230px); }
       .roadmap-brand {
         width: 100%;
-        min-height: 0;
-        margin-bottom: 34px;
+        margin: 0 0 34px;
         padding: 0;
         aspect-ratio: 16 / 9;
         overflow: hidden;
-        background: var(--feature-bg);
+        border: 1px solid var(--surface-border);
+        border-radius: 16px;
+        background: #111;
       }
       .roadmap-brand-video {
         display: block;
         width: 100%;
         height: 100%;
         min-height: 220px;
+        object-fit: cover;
         border: 0;
-        border-radius: 15px;
         background: #111;
       }
       @media (max-width: 760px) {
-        .roadmap-brand { min-height: 0; margin-bottom: 26px; padding: 0; aspect-ratio: 16 / 9; }
+        .roadmap-brand { margin-bottom: 26px; }
         .roadmap-brand-video { min-height: 190px; }
-      }
-      .roadmap-brand {
-        min-height: 108px;
-        overflow: hidden;
-        background: transparent;
-      }
-      .roadmap-brand-video {
-        display: block;
-        width: min(100%, 300px);
-        max-height: 120px;
-        object-fit: contain;
-        background: transparent;
-      }
-      @media (max-width: 760px) {
-        .roadmap-brand { min-height: 92px; margin-bottom: 26px; padding: 14px; }
-        .roadmap-brand-video { width: min(100%, 240px); max-height: 100px; }
       }
       .stack-intro-row { display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: center; gap: 26px; margin: 0 0 26px; }
       .stack-intro-logo { display: block; width: 100%; max-width: 112px; height: auto; object-fit: contain; }
@@ -484,15 +469,19 @@
               </div>
             </div>
           </div>
-          <div class="section-brand roadmap-brand" aria-label="Catbook Workspace featured video">
-            <iframe
+          <div class="roadmap-brand" aria-label="Catbook Workspace featured video">
+            <video
               class="roadmap-brand-video"
-              src="https://drive.google.com/file/d/1wWCn7eqFV7b7u7pJ3n91IYwwzp-5rYP0/preview"
-              title="Catbook Workspace featured video"
-              allow="autoplay; encrypted-media; picture-in-picture"
-              allowfullscreen
-              loading="lazy"
-              referrerpolicy="strict-origin-when-cross-origin"></iframe>
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              disablepictureinpicture
+              aria-label="Catbook Workspace roadmap video">
+              <source src="https://drive.google.com/uc?export=download&amp;id=1wWCn7eqFV7b7u7pJ3n91IYwwzp-5rYP0" type="video/mp4">
+              Your browser does not support embedded video.
+            </video>
           </div>
         </div>
       </section>
