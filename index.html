@@ -156,27 +156,31 @@
       .section-brand .section-brand-icon { width: 76px; max-height: 76px; }
       .section-brand img:only-child { width: min(100%, 230px); }
       .roadmap-brand {
+        display: grid;
+        place-items: center;
         width: 100%;
-        margin: 0 0 34px;
-        padding: 0;
+        max-width: 720px;
         aspect-ratio: 16 / 9;
+        box-sizing: border-box;
+        margin: clamp(24px, 4vw, 42px) auto clamp(28px, 4vw, 40px);
+        padding: clamp(12px, 2.5vw, 24px);
         overflow: hidden;
         border: 1px solid var(--surface-border);
-        border-radius: 16px;
-        background: #111;
+        border-radius: clamp(14px, 2vw, 20px);
+        background:
+          radial-gradient(ellipse at 50% 45%, var(--accent-tint), transparent 68%),
+          var(--feature-bg);
+        box-shadow: 0 18px 48px var(--preview-shadow);
       }
       .roadmap-brand-video {
         display: block;
         width: 100%;
         height: 100%;
-        min-height: 220px;
-        object-fit: cover;
+        max-height: 100%;
+        object-fit: contain;
         border: 0;
-        background: #111;
-      }
-      @media (max-width: 760px) {
-        .roadmap-brand { margin-bottom: 26px; }
-        .roadmap-brand-video { min-height: 190px; }
+        border-radius: 12px;
+        background: transparent;
       }
       .stack-intro-row { display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: center; gap: 26px; margin: 0 0 26px; }
       .stack-intro-logo { display: block; width: 100%; max-width: 112px; height: auto; object-fit: contain; }
@@ -295,7 +299,7 @@
 
     <main>
       <section class="hero" id="home">
-        <video class="hero-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1">
+        <video class="hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1">
           <source src="./assets/tech/bg-b.mp4" type="video/mp4">
         </video>
         <div class="container hero-grid">
@@ -479,7 +483,7 @@
               preload="metadata"
               disablepictureinpicture
               aria-label="Catbook Workspace roadmap video">
-              <source src="https://drive.google.com/uc?export=download&amp;id=1wWCn7eqFV7b7u7pJ3n91IYwwzp-5rYP0" type="video/mp4">
+              <source src="./assets/tech/logo-hop-optimized.webm" type="video/webm">
               Your browser does not support embedded video.
             </video>
           </div>
