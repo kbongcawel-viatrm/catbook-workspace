@@ -57,14 +57,19 @@ fi
   echo "ERROR: require official AArch64 minirootfs URL on dl-cdn.alpinelinux.org." >&2
   exit 2
 }
+
+[[ "$DEST" != "/" && "$DEST" != "$HOME" ]] || { echo "ERROR: unsafe destination: $DEST" >&2; exit 2; }
 [[ ! -e "$DEST" ]] || { echo "ERROR: destination exists; refusing overwrite: $DEST" >&2; exit 3; }
 
-mkdir -p "$WORKDIR"
-archive="$WORKDIR/${ARCHIVE_URL##*/}"
-tmp="$DEST.tmp.$$"
-cleanup() { rm -rf "$tmp"; }
+parent=$(dirname "$DEST")
+base=$(basename "$DEST")
+mkdir -p "$parent" "$WORKDIR"
+tmp="$parent/.$base.tmp.$$"
+[[ ! -e "$tmp" ]] || { echo "ERROR: staging path already exists: $tmp" >&2; exit 3; }
+cleanup() { [[ -n "${tmp:-}" && -d "$tmp" ]] && rm -rf -- "$tmp"; }
 trap cleanup EXIT
 
+archive="$WORKDIR/${ARCHIVE_URL##*/}"
 if [[ ! -f "$archive" ]]; then
   if command -v curl >/dev/null 2>&1; then
     curl --fail --location --proto '=https' --tlsv1.2 "$ARCHIVE_URL" -o "$archive"
@@ -85,8 +90,8 @@ tar -xzf "$archive" -C "$tmp"
   echo "ERROR: archive does not look like an Alpine rootfs." >&2
   exit 5
 }
-mv "$tmp" "$DEST"
-trap - EXIT
+mv -- "$tmp" "$DEST"
+tmp=""
 
 echo "Alpine rootfs extracted to: $DEST"
 echo "Next: launch using the Android runtime's documented proot command."
