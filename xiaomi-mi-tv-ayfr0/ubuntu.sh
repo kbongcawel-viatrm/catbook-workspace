@@ -143,6 +143,10 @@ debloat() {
         log "Already tracked as disabled by this script: $pkg (skipping)"
         continue
       fi
+      if ! adb_target shell pm list packages -e "$pkg" 2>/dev/null | grep -Fxq "package:$pkg"; then
+        log "Not currently enabled; leaving unchanged: $pkg"
+        continue
+      fi
       result="$(adb_target shell pm disable-user --user 0 "$pkg" 2>&1 | tr -d '\r' || true)"
       printf '%s\n' "$result"
       if printf '%s' "$result" | grep -Eqi 'new state: disabled-user|already disabled'; then
@@ -160,6 +164,7 @@ debloat() {
 
 restore() {
   connect_target
+  check_model
   [[ -s "$DISABLED_FILE" ]] || { log "No packages recorded for restoration."; return 0; }
   local pkg result
   while IFS= read -r pkg; do
