@@ -67,7 +67,6 @@ connect_target() {
   adb start-server >/dev/null
   log "Connecting to $SERIAL"
   adb connect "$SERIAL" 2>&1 | tee -a "$LOG_FILE" || true
-  adb_target wait-for-device
   local state
   state="$(adb devices | awk -v s="$SERIAL" '$1 == s {print $2; exit}')"
   [[ "$state" == "device" ]] || die "Target is not authorized/online (ADB state: ${state:-not listed}). Enable network ADB and approve the host on the TV."
