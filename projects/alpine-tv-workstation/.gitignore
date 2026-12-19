@@ -1,0 +1,14 @@
+# Device state and secrets must never be committed
+backups/
+*.tar
+*.tar.gz
+*.img
+*.img.*
+*.key
+*.pem
+*.ppk
+*.p12
+*.jks
+.env
+.env.*
+device-inventory-*.txt
