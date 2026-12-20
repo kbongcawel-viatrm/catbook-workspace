@@ -81,8 +81,28 @@ printf '\n%s\n' "=== PRoot identity and write tests ==="
 # Avoid Termux termux-exec rewriting paths intended for the PRoot guest.
 unset LD_PRELOAD
 
-"$PROOT" -0 -r "$ROOT" -w / /bin/sh -c '
+"$PROOT" -0 -r "$ROOT" -w / /bin/busybox sh -c '
   echo "Identity:"
+  /bin/busybox id 2>&1 || true
+  echo
+  echo "Directory permissions:"
+  for d in / /tmp /lib/apk /lib/apk/db /usr/share/zoneinfo; do
+    if [ -d "$d" ]; then /bin/busybox ls -ld "$d" 2>&1; else echo "MISSING DIRECTORY: $d"; fi
+  done
+  test_write() {
+    target="$1"; label="$2"
+    if /bin/busybox touch "$target" 2>&1; then
+      echo "PASS: $label"
+      /bin/busybox rm -f "$target"
+    else echo "FAIL: $label"; fi
+  }
+  echo
+  echo "Write tests (errors visible):"
+  test_write /tmp/proot-diagnostic-test "temporary directory"
+  test_write /lib/apk/proot-diagnostic-test "APK directory"
+  test_write /lib/apk/db/proot-diagnostic-test "APK database directory"
+  test_write /usr/share/zoneinfo/proot-diagnostic-test "zoneinfo directory"
+'
   id
 
   echo
