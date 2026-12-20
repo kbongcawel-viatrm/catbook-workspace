@@ -48,6 +48,16 @@ if [[ -x "$DUMPSYS" && -x "$TOYBOX" ]]; then
 else
   say "dumpsys/toybox unavailable"
 fi
+if [[ -x /system/bin/pm && -x "$TOYBOX" ]]; then
+  say "Android package installer:"
+  android /system/bin/pm list packages -i com.termux 2>&1
+  say "Android SDK:"
+  android /system/bin/getprop ro.build.version.sdk 2>&1
+  say "Android ABI list:"
+  android /system/bin/getprop ro.product.cpu.abilist 2>&1
+  say "Android primary ABI:"
+  android /system/bin/getprop ro.product.cpu.abi 2>&1
+fi
 
 say ""
 say "=== Termux package metadata ==="
