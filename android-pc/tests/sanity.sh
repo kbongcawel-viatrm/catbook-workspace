@@ -16,6 +16,7 @@ grep -q 'ARCH=aarch64' "$SCRIPT"
 grep -q 'export HOME=/root TERM=' "$SCRIPT"
 # Both installer PRoot entry points must clear Termux's path-rewriting preload.
 grep -q 'unset LD_PRELOAD' "$SCRIPT"
+grep -q 'PATH=/sbin:/usr/sbin:/bin:/usr/bin' "$SCRIPT"
 # Verify a non-Termux host is rejected before any mutation.
 if PREFIX="" bash "$SCRIPT" --dry-run >/dev/null 2>&1; then
   echo "Expected non-Termux environment check to fail." >&2
