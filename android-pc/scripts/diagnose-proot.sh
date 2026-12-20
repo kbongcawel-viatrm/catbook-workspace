@@ -103,27 +103,3 @@ unset LD_PRELOAD
   test_write /lib/apk/db/proot-diagnostic-test "APK database directory"
   test_write /usr/share/zoneinfo/proot-diagnostic-test "zoneinfo directory"
 '
-  id
-
-  echo
-  echo "Directory permissions:"
-  ls -ld / /lib/apk /lib/apk/db /usr/share/zoneinfo /tmp 2>&1 || true
-
-  test_write() {
-    target="$1"
-    label="$2"
-    if touch "$target" 2>/dev/null; then
-      echo "PASS: $label"
-      rm -f "$target"
-    else
-      echo "FAIL: $label"
-    fi
-  }
-
-  echo
-  echo "Write tests:"
-  test_write /tmp/proot-diagnostic-test "temporary directory"
-  test_write /lib/apk/proot-diagnostic-test "APK directory"
-  test_write /lib/apk/db/proot-diagnostic-test "APK database directory"
-  test_write /usr/share/zoneinfo/proot-diagnostic-test "zoneinfo directory"
-'
