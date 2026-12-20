@@ -1,97 +1,198 @@
 #!/data/data/com.termux/files/usr/bin/bash
-# Diagnose Alpine/PRoot failures from Termux. Keep all device probes in this file.
+# Diagnose Termux execution, Git helper, Alpine rootfs, and PRoot issues.
+# Keep all device probes consolidated in this file; do not run apk update here.
 set -u
-ROOT="${ALPINE_DIR:-$HOME/alpine}"
-PREFIX_DIR="${PREFIX:-/data/data/com.termux/files/usr}"
-APK_URL="https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/APKINDEX.tar.gz"
 
-# A previous PRoot session can leave PATH/LD_PRELOAD pointing at guest libraries.
+ROOT="\${ALPINE_DIR:-$HOME/alpine}"
+PREFIX_DIR="\${PREFIX:-/data/data/com.termux/files/usr}"
+TOYBOX="/system/bin/toybox"
+GETPROP="/system/bin/getprop"
+
 unset LD_PRELOAD
-export PATH="$PREFIX_DIR/bin:/system/bin:/system/xbin"
 
 say() { printf '%s\n' "$*"; }
-host_cmd() {
-  name="$1"
-  path="$PREFIX_DIR/bin/$name"
-  if [[ -x "$path" ]]; then
-    if "$path" --version >/dev/null 2>&1; then
-      say "HOST OK: $path"
-      return 0
-    fi
-    say "HOST EXECUTION FAILED: $path (executable bit exists, invocation failed)"
-    return 1
+toy() {
+  if [[ -x "$TOYBOX" ]]; then
+    "$TOYBOX" "$@" 2>&1
+  else
+    say "ANDROID_TOYBOX_UNAVAILABLE"
+    return 127
   fi
-  say "HOST NOT EXECUTABLE: $path"
-  return 1
 }
-android_ls() {
-  if [[ -x /system/bin/toybox ]]; then /system/bin/toybox ls "$@" 2>&1
-  else say "SKIP ls: /system/bin/toybox unavailable"; fi
+stat_path() {
+  path="$1"
+  if [[ -e "$path" || -L "$path" ]]; then
+    toy stat -c 'mode=%a perms=%A owner=%u:%g type=%F path=%n' "$path"
+  else
+    say "MISSING: $path"
+  fi
 }
-
-say "=== Termux environment ==="
-if [[ -x /system/bin/toybox ]]; then say "uid: $(/system/bin/toybox id 2>&1)"; else say "uid: unavailable"; fi
-say "PREFIX: $PREFIX_DIR"
-say "HOME: $HOME"
-say "PATH: $PATH"
-say "LD_PRELOAD: ${LD_PRELOAD-<unset>}"
-say "BASH: $BASH"
-say "Architecture:"
-if [[ -x /system/bin/toybox ]]; then /system/bin/toybox uname -m 2>&1; fi
-
-say ""
-say "=== Termux executable checks ==="
-for name in bash curl proot tar ls head df; do host_cmd "$name" || true; done
-say "Termux bin directory (Android toybox):"
-android_ls -ld "$PREFIX_DIR" "$PREFIX_DIR/bin" "$PREFIX_DIR/bin/bash" "$PREFIX_DIR/bin/curl" "$PREFIX_DIR/bin/proot"
-
-say ""
-say "=== Termux network probe ==="
-if [[ -x "$PREFIX_DIR/bin/curl" ]]; then
-  "$PREFIX_DIR/bin/curl" -IL --connect-timeout 10 --max-time 20 "$APK_URL" 2>&1
-  say "Termux curl exit: $?"
-else
-  say "SKIP: Termux curl is missing or not executable."
+probe_exec() {
+  label="$1"
+  binary="$2"
+  shift 2
+  if [[ ! -e "$binary" && ! -L "$binary" ]]; then
+    say "MISSING EXECUTABLE: $label ($binary)"
+    return 0
+  fi
+  stat_path "$binary"
+  if [[ ! -x "$binary" ]]; then
+    say "NOT EXECUTABLE (access check): $label ($binary)"
+    return 0
+  fi
+  "$binary" "$@" >/dev/null 2>&1
+  rc=$?
+  if [[ "$rc" -eq 0 ]]; then
+    say "EXECUTION PASS: $label"
+  else
+    say "EXECUTION FAIL: $label exit=$rc"
+  fi
+}
+android_abi="unknown"
+if [[ -x "$GETPROP" ]]; then
+  android_abi="$("$GETPROP" ro.product.cpu.abi 2>/dev/null || printf unknown)"
 fi
+case "$android_abi" in
+  *arm64*) repo_arch="aarch64" ;;
+  *arm*|unknown) repo_arch="armv7" ;;
+  *) repo_arch="unknown" ;;
+esac
+APK_URL="https://dl-cdn.alpinelinux.org/alpine/v3.25/main/$repo_arch/APKINDEX.tar.gz"
+
+say "=== Runtime context ==="
+say "HOME=$HOME"
+say "PREFIX=$PREFIX_DIR"
+say "PWD=$PWD"
+say "BASH=$BASH"
+say "Android ABI=$android_abi"
+say "Android kernel=$(toy uname -m 2>/dev/null || printf unknown)"
+say "Termux dpkg architecture (read-only):"
+if [[ -x "$PREFIX_DIR/bin/dpkg" ]]; then
+  "$PREFIX_DIR/bin/dpkg" --print-architecture 2>&1
+else
+  say "dpkg executable unavailable"
+fi
+say "PATH=$PATH"
+say "LD_PRELOAD=\${LD_PRELOAD-<unset>}"
+say "GIT_EXEC_PATH env=\${GIT_EXEC_PATH-<unset>}"
+
+say ""
+say "=== Android system-tool availability ==="
+probe_exec "Android Toybox" "$TOYBOX" --help
+stat_path /system/bin
+stat_path "$TOYBOX"
+stat_path "$GETPROP"
+
+say ""
+say "=== Termux executable modes and execution ==="
+for name in bash git curl proot tar dpkg; do
+  binary="$PREFIX_DIR/bin/$name"
+  stat_path "$binary"
+  if [[ -x "$binary" ]]; then
+    case "$name" in
+      bash) probe_exec "Termux bash" "$binary" --version ;;
+      git) probe_exec "Termux git" "$binary" --version ;;
+      curl) probe_exec "Termux curl" "$binary" --version ;;
+      proot) probe_exec "Termux proot" "$binary" --version ;;
+      tar) probe_exec "Termux tar" "$binary" --version ;;
+      dpkg) probe_exec "Termux dpkg" "$binary" --version ;;
+    esac
+  else
+    say "ACCESS CHECK FAILED: $binary"
+  fi
+done
+
+say ""
+say "=== Git fetch-helper diagnostics ==="
+GIT="$PREFIX_DIR/bin/git"
+GIT_CORE=""
+if [[ -x "$GIT" ]]; then
+  GIT_CORE="$("$GIT" --exec-path 2>/dev/null)"
+  say "git --exec-path: \${GIT_CORE:-<failed>}"
+else
+  say "Git cannot be executed; skipping helper lookup."
+fi
+if [[ -n "$GIT_EXEC_PATH" ]]; then
+  say "GIT_EXEC_PATH override is set; Git may use it instead of its compiled-in path."
+  GIT_CORE="$GIT_EXEC_PATH"
+fi
+if [[ -n "$GIT_CORE" ]]; then
+  for helper in git-fetch git-remote-https git-remote-http git-credential; do
+    stat_path "$GIT_CORE/$helper"
+    if [[ -e "$GIT_CORE/$helper" || -L "$GIT_CORE/$helper" ]]; then
+      if [[ -x "$GIT_CORE/$helper" ]]; then
+        say "HELPER EXEC BIT: $GIT_CORE/$helper"
+      else
+        say "HELPER NOT EXECUTABLE: $GIT_CORE/$helper"
+      fi
+    fi
+  done
+fi
+say "Git-related environment:"
+for var in GIT_EXEC_PATH GIT_DIR GIT_WORK_TREE GIT_CONFIG_SYSTEM GIT_CONFIG_GLOBAL; do
+  if [[ -n "\${!var-}" ]]; then say "$var=\${!var}"; else say "$var=<unset>"; fi
+done
+
+say ""
+say "=== /data mount options ==="
+while IFS= read -r mount_line; do
+  case "$mount_line" in
+    *" /data "*) say "$mount_line" ;;
+  esac
+done < /proc/mounts
+say "=== Relevant executable filesystem paths ==="
+for p in "$PREFIX_DIR" "$PREFIX_DIR/bin" "$PREFIX_DIR/libexec" "$HOME" "$ROOT"; do
+  stat_path "$p"
+done
+
+say ""
+say "=== Termux network probe (HEAD only) ==="
+CURL="$PREFIX_DIR/bin/curl"
+if [[ -x "$CURL" ]]; then
+  "$CURL" -IL --connect-timeout 10 --max-time 20 "$APK_URL" 2>&1
+  say "TERMUX_CURL_EXIT=$?"
+else
+  say "SKIP: Termux curl is not executable."
+fi
+say "Alpine repository probe architecture=$repo_arch url=$APK_URL"
 
 say ""
 say "=== Alpine rootfs and directory permissions ==="
-for path in "$ROOT" "$ROOT/bin" "$ROOT/lib" "$ROOT/lib/apk" "$ROOT/lib/apk/db" "$ROOT/var" "$ROOT/var/cache" "$ROOT/var/cache/apk" "$ROOT/usr" "$ROOT/usr/share" "$ROOT/usr/share/zoneinfo"; do
-  if [[ -e "$path" || -L "$path" ]]; then
-    android_ls -ld "$path"
-  else say "MISSING: $path"; fi
+for p in "$ROOT" "$ROOT/bin" "$ROOT/lib" "$ROOT/lib/apk" "$ROOT/lib/apk/db" \
+         "$ROOT/var" "$ROOT/var/cache" "$ROOT/var/cache/apk" \
+         "$ROOT/usr" "$ROOT/usr/share" "$ROOT/usr/share/zoneinfo"; do
+  stat_path "$p"
 done
 
 say ""
 say "=== Alpine /bin contents ==="
-if [[ -d "$ROOT/bin" ]]; then android_ls -la "$ROOT/bin"; else say "MISSING: $ROOT/bin"; fi
+if [[ -d "$ROOT/bin" ]]; then
+  toy ls -la "$ROOT/bin"
+else
+  say "MISSING: $ROOT/bin"
+fi
 
 say ""
-say "=== Alpine executable and symlink checks ==="
-for path in "$ROOT/bin/sh" "$ROOT/bin/busybox" "$ROOT/sbin/apk"; do
-  if [[ -e "$path" || -L "$path" ]]; then
-    android_ls -l "$path"
-    if [[ -x "$path" ]]; then say "HOST EXECUTABLE BIT: $path"; else say "HOST NOT EXECUTABLE: $path"; fi
-    if [[ -L "$path" ]]; then say "SYMLINK TARGET: $(/system/bin/toybox readlink "$path" 2>&1)"; fi
-  else say "MISSING: $path"; fi
+say "=== Alpine shell, BusyBox, and APK ==="
+for p in "$ROOT/bin/sh" "$ROOT/bin/busybox" "$ROOT/sbin/apk"; do
+  stat_path "$p"
+  if [[ -L "$p" ]]; then
+    say "SYMLINK TARGET: $(toy readlink "$p")"
+  fi
 done
+if [[ ! -x "$ROOT/bin/busybox" ]]; then
+  say "SKIP: PRoot identity/write tests; Alpine BusyBox is missing or not executable."
+  exit 0
+fi
 
 say ""
-say "=== Storage capacity ==="
-if [[ -x /system/bin/toybox ]]; then /system/bin/toybox df -h "$HOME" 2>&1; fi
-
+say "=== PRoot identity and write probes ==="
 PROOT="$PREFIX_DIR/bin/proot"
 if [[ ! -x "$PROOT" ]]; then
-  say "ERROR: PRoot is missing or not executable at $PROOT"
-  exit 0
-fi
-if [[ ! -x "$ROOT/bin/busybox" ]]; then
-  say "ERROR: Alpine /bin/busybox is missing or not executable; rootfs is incomplete."
+  say "SKIP: PRoot identity/write tests; Termux PRoot is not executable."
   exit 0
 fi
 
-say ""
-say "=== PRoot identity, permissions, and write probes ==="
 "$PROOT" -0 -r "$ROOT" -w / /bin/busybox sh -c '
   export PATH=/sbin:/usr/sbin:/bin:/usr/bin
   echo "--- guest identity ---"
@@ -113,14 +214,7 @@ say "=== PRoot identity, permissions, and write probes ==="
   test_write /lib/apk/db/proot-diagnostic-test "APK database directory"
   test_write /var/cache/apk/proot-diagnostic-test "APK cache directory"
   test_write /usr/share/zoneinfo/proot-diagnostic-test "zoneinfo directory"
-  echo "--- APK update probe ---"
-  if [ -x /sbin/apk ]; then
-    /sbin/apk -vv update
-    echo "APK_UPDATE_EXIT=$?"
-  else echo "SKIP: /sbin/apk missing or not executable"; fi
 ' 2>&1
-PROOT_RC=$?
-say ""
-say "PRoot diagnostic command exit: $PROOT_RC"
-say "=== End diagnostics. APK update may write indexes/cache; other probes clean up temporary files. ==="
+say "PRoot write-probe exit=$?"
+say "=== Diagnostics finished. No apk commands were run. ==="
 exit 0
