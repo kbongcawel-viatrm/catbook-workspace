@@ -131,7 +131,7 @@ Do not use `--force` unless you intentionally want to delete the existing `$HOME
 
 - LinuxNDrOID guide: https://www.linuxndroid.com/2020/09/how-to-install-alpine-os-on-android.html?m=1
 - Alpine downloads: https://alpinelinux.org/downloads/
-- Alpine aarch64 minirootfs: https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/armv7/ and https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/aarch64/
+- Alpine ARMv7 and aarch64 minirootfs: https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/armv7/ and https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/aarch64/
 - Termux: https://github.com/termux/termux-app
 - PRoot: https://proot-me.github.io/
 - Termux:X11: https://github.com/termux/termux-x11
