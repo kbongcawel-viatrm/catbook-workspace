@@ -101,6 +101,7 @@ if [[ -n "$LD_VALUE" && -x "$PREFIX_DIR/bin/curl" ]]; then
 else say "SKIPPED: normal Termux environment is not available."; fi
 say ""
 say "=== Safety ==="
+say "This diagnostic intentionally does not start PRoot."
 say "No PRoot command was run."
 say "No apk update/install/upgrade command was run."
 say "No Alpine files were modified."
