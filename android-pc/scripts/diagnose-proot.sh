@@ -30,7 +30,7 @@ android_ls() {
 }
 
 say "=== Termux environment ==="
-say "uid: $(id 2>&1)"
+if [[ -x /system/bin/toybox ]]; then say "uid: $(/system/bin/toybox id 2>&1)"; else say "uid: unavailable"; fi
 say "PREFIX: $PREFIX_DIR"
 say "HOME: $HOME"
 say "PATH: $PATH"
@@ -72,7 +72,7 @@ for path in "$ROOT/bin/sh" "$ROOT/bin/busybox" "$ROOT/sbin/apk"; do
   if [[ -e "$path" || -L "$path" ]]; then
     android_ls -l "$path"
     if [[ -x "$path" ]]; then say "HOST EXECUTABLE BIT: $path"; else say "HOST NOT EXECUTABLE: $path"; fi
-    if [[ -L "$path" ]]; then say "SYMLINK TARGET: $(readlink "$path" 2>&1)"; fi
+    if [[ -L "$path" ]]; then say "SYMLINK TARGET: $(/system/bin/toybox readlink "$path" 2>&1)"; fi
   else say "MISSING: $path"; fi
 done
 
