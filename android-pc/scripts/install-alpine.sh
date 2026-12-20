@@ -1,9 +1,16 @@
 #!/data/data/com.termux/files/usr/bin/bash
-# Alpine aarch64 userspace installer for Termux + PRoot; no Android system writes.
+# Alpine userspace installer for 32-bit or 64-bit Termux + PRoot; no Android system writes.
 set -Eeuo pipefail
 NAME="${0##*/}"
 VERSION="${ALPINE_VERSION:-3.25.1}"
-ARCH=aarch64
+ARCH=
+HOST_ARCH="$(dpkg --print-architecture 2>/dev/null || true)"
+KERNEL_ARCH="$(uname -m)"
+case "$HOST_ARCH:$KERNEL_ARCH" in
+  aarch64:aarch64|aarch64:arm64) ARCH=aarch64 ;;
+  arm:armv7l|arm:armv8l|arm:arm) ARCH=armv7 ;;
+  *) die "Unsupported Termux/kernel architecture: package=$HOST_ARCH kernel=$KERNEL_ARCH (supported: armv7 32-bit or aarch64 64-bit)." ;;
+esac
 BASE="https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/$ARCH"
 ROOTFS="alpine-minirootfs-$VERSION-$ARCH.tar.gz"
 URL="$BASE/$ROOTFS"
@@ -19,7 +26,7 @@ usage(){
   cat <<EOF
 Usage: $NAME [--gui] [--dry-run] [--force] [--help]
   --gui       Install optional NetSurf/Openbox/Xterm/fonts (Termux:X11 needed separately)
-  --dry-run   Check Termux/aarch64 and show planned operations; make no changes
+  --dry-run   Detect Termux ARM architecture and show planned operations; make no changes
   --force     DELETE and replace the default $HOME/alpine directory
   --help      Show help
 Default packages include neofetch (fastfetch fallback) and lynx text browser.
@@ -42,7 +49,7 @@ done
 command -v pkg >/dev/null 2>&1 || die "Termux pkg command is unavailable."
 
 if [[ "$DRY" == 1 ]]; then
-  log "Termux/aarch64 checks passed; the installer will install curl, tar, coreutils and proot."
+  log "Termux architecture checks passed: package=$HOST_ARCH kernel=$KERNEL_ARCH Alpine=$ARCH."\n  log "The installer will install curl, tar, coreutils and proot."
   log "Would fetch $URL, verify SHA-256, and extract to $ALPINE_DIR."
   log "Would install Alpine: ca-certificates tzdata bash busybox-extras curl wget nano git lynx neofetch (fastfetch fallback)."
   [[ "$GUI" == 1 ]] && log "Would add NetSurf/Openbox/Xterm/DBus/fonts."
@@ -121,6 +128,6 @@ exec proot -0 -r "$ROOT" -w /root "${BIND[@]}" \
   /usr/bin/env HOME=/root TERM="${TERM:-xterm-256color}" DISPLAY="${DISPLAY:-:0}" /bin/bash -l
 LAUNCH
 chmod 700 "$START"
-log "Installation complete. Launch Alpine with: $START"
+log "Installed Alpine $VERSION ($ARCH). Launch with: $START"
 log "Optional shared storage: run termux-setup-storage, then access it at /mnt/shared."
 if [[ "$GUI" == 1 ]]; then log "GUI packages are installed; a running Termux:X11 server is still required."; fi
