@@ -7,6 +7,10 @@ bash -n "$SCRIPT"
 help="$(bash "$SCRIPT" --help)"
 grep -q -- '--dry-run' <<<"$help"
 grep -q -- '--gui' <<<"$help"
+# Architecture mapping must cover this device's 32-bit Termux ABI and 64-bit Termux.
+grep -q 'arm:armv8l|arm:armv7l|arm:arm' "$SCRIPT"
+grep -q 'ARCH=armv7' "$SCRIPT"
+grep -q 'ARCH=aarch64' "$SCRIPT"
 # Verify a non-Termux host is rejected before any mutation.
 if PREFIX="" bash "$SCRIPT" --dry-run >/dev/null 2>&1; then
   echo "Expected non-Termux environment check to fail." >&2
