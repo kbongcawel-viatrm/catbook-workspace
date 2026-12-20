@@ -3,7 +3,7 @@
 set -u
 
 ROOT="${ALPINE_DIR:-$HOME/alpine}"
-PREFIX_DIR="\${PREFIX:-/data/data/com.termux/files/usr}"
+PREFIX_DIR="${PREFIX:-/data/data/com.termux/files/usr}"
 
 printf '%s\n' "=== Termux identity ==="
 id || true
