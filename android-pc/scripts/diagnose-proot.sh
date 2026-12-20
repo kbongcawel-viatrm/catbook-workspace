@@ -27,6 +27,9 @@ for path in "$ROOT" "$ROOT/bin" "$ROOT/lib" "$ROOT/lib/apk" "$ROOT/lib/apk/db" "
   else printf 'MISSING: %s\n' "$path"; fi
 done
 
+printf '\n%s\n' "=== Alpine /bin contents ==="
+if [[ -d "$ROOT/bin" ]]; then ls -la "$ROOT/bin" 2>&1 | head -80; else echo "MISSING: $ROOT/bin"; fi
+
 printf '\n%s\n' "=== Alpine executable and symlink checks ==="
 for path in "$ROOT/bin/sh" "$ROOT/bin/busybox" "$ROOT/sbin/apk"; do
   if [[ -e "$path" || -L "$path" ]]; then
