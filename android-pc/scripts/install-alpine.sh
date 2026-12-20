@@ -103,7 +103,8 @@ printf '%s\n' 'export LANG=C.UTF-8' 'export EDITOR=nano' > "$ALPINE_DIR/etc/prof
 
 run_alpine(){
   proot -0 -r "$ALPINE_DIR" -w /root -b /dev -b /proc \
-    /usr/bin/env HOME=/root TERM="${TERM:-xterm-256color}" /bin/sh -c "$1"
+    /bin/sh -c 'export HOME=/root TERM="$1"; exec /bin/sh -c "$2"' \
+    sh "${TERM:-xterm-256color}" "$1"
 }
 run_alpine 'apk update && apk upgrade && apk add --no-cache ca-certificates tzdata bash busybox-extras curl wget nano git lynx neofetch || apk add --no-cache ca-certificates tzdata bash busybox-extras curl wget nano git lynx fastfetch'
 if [[ "$GUI" == 1 ]]; then
@@ -127,7 +128,8 @@ if [[ -n "${TMPDIR:-}" && -d "$TMPDIR/.X11-unix" ]]; then
   BIND+=(-b "$TMPDIR/.X11-unix:/tmp/.X11-unix")
 fi
 exec proot -0 -r "$ROOT" -w /root "${BIND[@]}" \
-  /usr/bin/env HOME=/root TERM="${TERM:-xterm-256color}" DISPLAY="${DISPLAY:-:0}" /bin/bash -l
+  /bin/sh -c 'export HOME=/root TERM="$1" DISPLAY="$2"; exec /bin/bash -l' \
+  sh "${TERM:-xterm-256color}" "${DISPLAY:-:0}"
 LAUNCH
 chmod 700 "$START"
 log "Installed Alpine $VERSION ($ARCH). Launch with: $START"
