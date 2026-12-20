@@ -1,8 +1,8 @@
 #!/data/data/com.termux/files/usr/bin/bash
 # Diagnose Alpine/PRoot failures from Termux. Keep all device probes in this file.
 set -u
-ROOT="\${ALPINE_DIR:-$HOME/alpine}"
-PREFIX_DIR="\${PREFIX:-/data/data/com.termux/files/usr}"
+ROOT="${ALPINE_DIR:-$HOME/alpine}"
+PREFIX_DIR="${PREFIX:-/data/data/com.termux/files/usr}"
 APK_URL="https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/APKINDEX.tar.gz"
 unset LD_PRELOAD
 
