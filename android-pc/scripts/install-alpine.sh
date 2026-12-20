@@ -18,7 +18,7 @@ die(){ printf '[%s] ERROR: %s\n' "$NAME" "$*" >&2; exit 1; }
 usage(){
   cat <<EOF
 Usage: $NAME [--gui] [--dry-run] [--force] [--help]
-  --gui       Install optional Firefox/Openbox/Xterm/fonts (Termux:X11 needed separately)
+  --gui       Install optional NetSurf/Openbox/Xterm/fonts (Termux:X11 needed separately)
   --dry-run   Check Termux/aarch64 and show planned operations; make no changes
   --force     DELETE and replace the default $HOME/alpine directory
   --help      Show help
@@ -45,7 +45,7 @@ if [[ "$DRY" == 1 ]]; then
   log "Termux/aarch64 checks passed; the installer will install curl, tar, coreutils and proot."
   log "Would fetch $URL, verify SHA-256, and extract to $ALPINE_DIR."
   log "Would install Alpine: ca-certificates tzdata bash busybox-extras curl wget nano git lynx neofetch (fastfetch fallback)."
-  [[ "$GUI" == 1 ]] && log "Would add Firefox/Openbox/Xterm/DBus/fonts."
+  [[ "$GUI" == 1 ]] && log "Would add NetSurf/Openbox/Xterm/DBus/fonts."
   exit 0
 fi
 
@@ -54,7 +54,7 @@ if [[ -e "$ALPINE_DIR" ]]; then
     pkg update -y
     pkg install -y proot curl tar coreutils
     proot -0 -r "$ALPINE_DIR" -w /root -b /dev -b /proc /bin/sh -c \
-      'apk update && apk add --no-cache firefox openbox xterm dbus fontconfig ttf-dejavu'
+      'apk update && apk add --no-cache netsurf openbox xterm dbus fontconfig ttf-dejavu'
     log "GUI packages installed; configure Termux:X11 separately (see README)."
     exit 0
   fi
@@ -98,7 +98,7 @@ run_alpine(){
 }
 run_alpine 'apk update && apk upgrade && apk add --no-cache ca-certificates tzdata bash busybox-extras curl wget nano git lynx neofetch || apk add --no-cache ca-certificates tzdata bash busybox-extras curl wget nano git lynx fastfetch'
 if [[ "$GUI" == 1 ]]; then
-  run_alpine 'apk add --no-cache firefox openbox xterm dbus fontconfig ttf-dejavu'
+  run_alpine 'apk add --no-cache netsurf openbox xterm dbus fontconfig ttf-dejavu'
 fi
 
 cat > "$START" <<'LAUNCH'
