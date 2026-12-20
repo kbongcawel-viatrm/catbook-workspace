@@ -112,7 +112,7 @@ if [[ -x "$GIT" ]]; then
 else
   say "Git cannot be executed; skipping helper lookup."
 fi
-if [[ -n "$GIT_EXEC_PATH" ]]; then
+if [[ -n "${GIT_EXEC_PATH:-}" ]]; then
   say "GIT_EXEC_PATH override is set; Git may use it instead of its compiled-in path."
   GIT_CORE="$GIT_EXEC_PATH"
 fi
