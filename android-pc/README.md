@@ -55,7 +55,7 @@ Base packages: `ca-certificates`, `tzdata`, `bash`, `busybox-extras`, `curl`, `w
 bash scripts/install-alpine.sh --gui
 ```
 
-This installs `firefox`, `openbox`, `xterm`, `dbus`, `fontconfig`, and `ttf-dejavu`. It does **not** make a desktop appear automatically. A separate Termux:X11 Android APK and Termux host package are required. In Termux, install the host package from the X11 repository:
+This installs `netsurf`, `openbox`, `xterm`, `dbus`, `fontconfig`, and `ttf-dejavu`. NetSurf is the lightweight graphical browser (5.8 MiB installed in Alpine v3.25 aarch64); it is best suited to simpler pages and is not a Chromium-equivalent for modern web apps. Firefox is available as a larger optional alternative (`apk add firefox`, about 252 MiB installed). It does **not** make a desktop appear automatically. A separate Termux:X11 Android APK and Termux host package are required. In Termux, install the host package from the X11 repository:
 
 ```sh
 pkg install x11-repo
