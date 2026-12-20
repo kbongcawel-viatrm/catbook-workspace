@@ -110,6 +110,19 @@ bash tests/sanity.sh
 
 On Termux, `make check` runs the same checks. `--dry-run` validates the environment and prints planned actions without downloading or writing the rootfs.
 
+## PRoot permission diagnostics
+
+If Alpine package installation reports `Permission denied` while extracting timezone files or updating the APK database, run the diagnostic script from Termux:
+
+```sh
+cd ~/catbook-workspace/android-pc
+bash scripts/diagnose-proot.sh
+```
+
+It reports Termux identity, Alpine directory permissions, PRoot identity, and write tests for `/tmp`, `/lib/apk`, `/lib/apk/db`, and `/usr/share/zoneinfo`. It unsets Termux's `LD_PRELOAD` before starting PRoot. The write tests create and immediately remove uniquely named temporary files; they do not alter APK database contents.
+
+Share the complete output when investigating permission failures. Do not run `apk upgrade` or repeatedly reinstall packages until the failed write location is understood.
+
 ## Recovery and removal
 
 Back up any files under `$HOME/alpine` or `/mnt/shared` first. To remove only the Alpine userspace and launcher:
