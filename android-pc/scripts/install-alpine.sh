@@ -39,12 +39,10 @@ done
 [[ -n "${PREFIX:-}" && -d "$PREFIX_DIR" ]] || die "Run inside Termux; PREFIX is not set."
 [[ "$(uname -m)" == aarch64 || "$(uname -m)" == arm64 ]] || die "Expected aarch64; got $(uname -m)."
 [[ -x "$PREFIX_DIR/bin/pkg" ]] || die "Termux pkg command not found."
-for c in pkg curl tar sha256sum proot; do
-  command -v "$c" >/dev/null 2>&1 || { [[ "$DRY" == 1 ]] && log "Will install missing host tool: $c" || die "Missing $c; run pkg install -y proot curl tar coreutils"; }
-done
+command -v pkg >/dev/null 2>&1 || die "Termux pkg command is unavailable."
 
 if [[ "$DRY" == 1 ]]; then
-  log "Termux/aarch64 checks passed."
+  log "Termux/aarch64 checks passed; the installer will install curl, tar, coreutils and proot."
   log "Would fetch $URL, verify SHA-256, and extract to $ALPINE_DIR."
   log "Would install Alpine: ca-certificates tzdata bash busybox-extras curl wget nano git lynx neofetch (fastfetch fallback)."
   [[ "$GUI" == 1 ]] && log "Would add Firefox/Openbox/Xterm/DBus/fonts."
@@ -68,6 +66,7 @@ fi
 mkdir -p "$WORK"
 pkg update -y
 pkg install -y proot curl tar coreutils
+for c in curl tar sha256sum proot; do command -v "$c" >/dev/null 2>&1 || die "Required host command missing after pkg install: $c"; done
 ARCHIVE="$WORK/$ROOTFS.part"
 CHECKSUM="$WORK/$ROOTFS.sha256"
 STAGING="$WORK/rootfs-staging"
