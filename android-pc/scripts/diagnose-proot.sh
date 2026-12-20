@@ -1,29 +1,51 @@
 #!/data/data/com.termux/files/usr/bin/bash
-# Read-only diagnostics for Alpine/PRoot permission failures.
+# Read-only diagnostics for incomplete Alpine rootfs and PRoot permission failures.
 set -u
 
-ROOT="${ALPINE_DIR:-$HOME/alpine}"
-PREFIX_DIR="${PREFIX:-/data/data/com.termux/files/usr}"
+ROOT="\${ALPINE_DIR:-$HOME/alpine}"
+PREFIX_DIR="\${PREFIX:-/data/data/com.termux/files/usr}"
 
 printf '%s\n' "=== Termux identity ==="
 id || true
 
-printf '\n%s\n' "=== Alpine directory permissions ==="
+printf '\n%s\n' "=== Alpine rootfs and directory permissions ==="
 for path in \
-  "$ROOT" \
-  "$ROOT/lib" \
-  "$ROOT/lib/apk" \
-  "$ROOT/lib/apk/db" \
-  "$ROOT/usr" \
-  "$ROOT/usr/share" \
-  "$ROOT/usr/share/zoneinfo" \
-  "$ROOT/var"; do
-  if [[ -e "$path" ]]; then
+  "$ROOT" "$ROOT/bin" "$ROOT/lib" "$ROOT/lib/apk" "$ROOT/lib/apk/db" \
+  "$ROOT/usr" "$ROOT/usr/share" "$ROOT/usr/share/zoneinfo" "$ROOT/var"; do
+  if [[ -e "$path" || -L "$path" ]]; then
     ls -ld "$path"
   else
     printf 'MISSING: %s\n' "$path"
   fi
 done
+
+printf '\n%s\n' "=== Alpine /bin contents ==="
+if [[ -d "$ROOT/bin" ]]; then
+  ls -la "$ROOT/bin" 2>&1 | head -80
+else
+  echo "MISSING: $ROOT/bin"
+fi
+
+printf '\n%s\n' "=== Shell and BusyBox checks ==="
+for path in "$ROOT/bin/sh" "$ROOT/bin/ash" "$ROOT/bin/busybox" \
+            "$ROOT/usr/bin/busybox" "$ROOT/sbin/apk"; do
+  if [[ -e "$path" || -L "$path" ]]; then
+    ls -la "$path"
+    if [[ -x "$path" ]]; then
+      printf 'EXECUTABLE: %s\n' "$path"
+    else
+      printf 'NOT EXECUTABLE: %s\n' "$path"
+    fi
+    if [[ -L "$path" ]]; then
+      printf 'SYMLINK TARGET: %s\n' "$(readlink "$path" 2>/dev/null || true)"
+    fi
+  else
+    printf 'MISSING: %s\n' "$path"
+  fi
+done
+
+printf '\n%s\n' "=== Storage capacity ==="
+df -h "$HOME" 2>&1 || true
 
 PROOT="$PREFIX_DIR/bin/proot"
 if [[ ! -x "$PROOT" ]]; then
@@ -33,13 +55,15 @@ if [[ -z "$PROOT" || ! -x "$PROOT" ]]; then
   printf '\nERROR: proot not found. Install it with: pkg install proot\n' >&2
   exit 1
 fi
+
 if [[ ! -x "$ROOT/bin/sh" ]]; then
-  printf '\nERROR: Alpine shell not found at %s/bin/sh\n' "$ROOT" >&2
-  exit 1
+  printf '\nSKIP: PRoot identity/write tests; Alpine /bin/sh is missing or not executable.\n'
+  printf 'The rootfs appears incomplete. Preserve this output; do not run apk yet.\n'
+  exit 0
 fi
 
 printf '\n%s\n' "=== PRoot identity and write tests ==="
-# Termux's termux-exec preload can rewrite paths intended for the PRoot guest.
+# Avoid Termux termux-exec rewriting paths intended for the PRoot guest.
 unset LD_PRELOAD
 
 "$PROOT" -0 -r "$ROOT" -w / /bin/sh -c '
