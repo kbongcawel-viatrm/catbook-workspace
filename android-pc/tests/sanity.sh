@@ -2,10 +2,16 @@
 set -Eeuo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 SCRIPT="$ROOT/scripts/install-alpine.sh"
+RECOVERY="$ROOT/scripts/recover-alpine.sh"
+LAUNCHER="$ROOT/scripts/start-alpine.sh"
 DIAGNOSTIC="$ROOT/scripts/diagnose-proot.sh"
-[[ -f "$DIAGNOSTIC" ]]
-bash -n "$DIAGNOSTIC"
-grep -q 'LD_VALUE="${LD_PRELOAD-}"' "$DIAGNOSTIC"
+
+[[ -f "$DIAGNOSTIC" && -f "$RECOVERY" && -f "$LAUNCHER" ]]
+for candidate in "$SCRIPT" "$RECOVERY" "$LAUNCHER" "$DIAGNOSTIC"; do
+  bash -n "$candidate"
+done
+
+grep -q 'LD_VALUE="\${LD_PRELOAD-}"' "$DIAGNOSTIC"
 ! grep -q '^unset LD_PRELOAD' "$DIAGNOSTIC"
 ! grep -q '^export PATH=' "$DIAGNOSTIC"
 grep -q 'targetSdk=' "$DIAGNOSTIC"
@@ -17,22 +23,29 @@ grep -q 'git --exec-path' "$DIAGNOSTIC"
 grep -q 'Alpine rootfs inspection' "$DIAGNOSTIC"
 grep -q 'intentionally does not start PRoot' "$DIAGNOSTIC"
 grep -q 'df -h' "$DIAGNOSTIC"
+
 [[ -x "$SCRIPT" ]]
-bash -n "$SCRIPT"
 help="$(bash "$SCRIPT" --help)"
 grep -q -- '--dry-run' <<<"$help"
 grep -q -- '--gui' <<<"$help"
-# Architecture mapping must cover this device's 32-bit Termux ABI and 64-bit Termux.
+
+# This device is a 32-bit ARM Termux userland on a 64-bit-capable ARMv8 CPU.
 grep -q 'arm:armv7l|arm:armv8l|arm:arm' "$SCRIPT"
 grep -q 'ARCH=armv7' "$SCRIPT"
 grep -q 'ARCH=aarch64' "$SCRIPT"
-# Alpine minirootfs may not contain /usr/bin/env; use its /bin/sh for environment setup.
+
+# Alpine minirootfs may not contain /usr/bin/env; use BusyBox/sh instead.
 ! grep -q '^[[:space:]]*/usr/bin/env' "$SCRIPT"
-grep -q 'export HOME=/root TERM=' "$SCRIPT"
-# Both installer PRoot entry points must clear Termux's path-rewriting preload.
-grep -q 'unset LD_PRELOAD' "$SCRIPT"
 grep -q 'PATH=/sbin:/usr/sbin:/bin:/usr/bin' "$SCRIPT"
-# Verify a non-Termux host is rejected before any mutation.
+
+# Preserve the Termux parent environment; clear preload only in PRoot children.
+! grep -q 'unset LD_PRELOAD' "$SCRIPT" "$RECOVERY" "$LAUNCHER"
+grep -q 'LD_PRELOAD= "$PREFIX_DIR/bin/proot"' "$SCRIPT"
+grep -q 'LD_PRELOAD= "$PROOT"' "$SCRIPT"
+grep -q 'LD_PRELOAD= "$PROOT"' "$RECOVERY"
+grep -q 'LD_PRELOAD= "$PROOT"' "$LAUNCHER"
+
+# Reject a non-Termux environment before any mutation.
 if PREFIX="" bash "$SCRIPT" --dry-run >/dev/null 2>&1; then
   echo "Expected non-Termux environment check to fail." >&2
   exit 1
