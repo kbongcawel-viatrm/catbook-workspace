@@ -62,6 +62,44 @@ else
 fi
 
 say ""
+say "=== Termux app and execution environment markers ==="
+for var in TERMUX_APP__APK_RELEASE TERMUX_APP__APP_VERSION_NAME TERMUX_APP__TARGET_SDK TERMUX_EXEC__PROC_SELF_EXE TERMUX_EXEC__SYSTEM_LINKER_EXEC__MODE; do
+  value="${!var-}"
+  say "$var=${value:-<unset>}"
+done
+
+say ""
+say "=== Installed Termux package versions and APT policy ==="
+if [[ -n "$LD_VALUE" ]]; then
+  if [[ -x "$PREFIX_DIR/bin/dpkg-query" ]]; then
+    "$PREFIX_DIR/bin/dpkg-query" -W -f='${binary:Package} ${Version}\n' proot termux-exec termux-tools proot-distro python python-pip 2>&1 || true
+  fi
+  if [[ -x "$PREFIX_DIR/bin/apt-cache" ]]; then
+    "$PREFIX_DIR/bin/apt-cache" policy proot termux-exec termux-tools proot-distro 2>&1 || true
+  fi
+else
+  say "SKIPPED: restore Termux login environment first."
+fi
+
+say ""
+say "=== Active APT source files ==="
+for source_file in "$PREFIX_DIR/etc/apt/sources.list" "$PREFIX_DIR/etc/apt/sources.list.d"; do
+  if [[ -f "$source_file" ]]; then
+    say "--- $source_file ---"
+    android "$TOYBOX" cat "$source_file" 2>&1
+  elif [[ -d "$source_file" ]]; then
+    say "--- $source_file ---"
+    android_ls -la "$source_file"
+    for nested_source in "$source_file"/*; do
+      if [[ -f "$nested_source" ]]; then
+        say "--- $nested_source ---"
+        android "$TOYBOX" cat "$nested_source" 2>&1
+      fi
+    done
+  fi
+done
+
+say ""
 say "=== Termux binary execution checks ==="
 if [[ -n "$LD_VALUE" ]]; then
   for name in bash git curl proot tar dpkg; do
