@@ -6,6 +6,10 @@ DIAGNOSTIC="$ROOT/scripts/diagnose-proot.sh"
 [[ -f "$DIAGNOSTIC" ]]
 bash -n "$DIAGNOSTIC"
 grep -q '/lib/apk/db/proot-diagnostic-test' "$DIAGNOSTIC"
+grep -q 'Alpine /bin contents' "$DIAGNOSTIC"
+grep -q 'SYMLINK TARGET' "$DIAGNOSTIC"
+grep -q 'SKIP: PRoot identity/write tests' "$DIAGNOSTIC"
+grep -q 'df -h' "$DIAGNOSTIC"
 [[ -x "$SCRIPT" ]]
 bash -n "$SCRIPT"
 help="$(bash "$SCRIPT" --help)"
