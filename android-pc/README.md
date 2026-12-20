@@ -119,7 +119,7 @@ cd ~/catbook-workspace/android-pc
 bash scripts/diagnose-proot.sh
 ```
 
-It reports Termux identity, Alpine directory permissions, PRoot identity, and write tests for `/tmp`, `/lib/apk`, `/lib/apk/db`, and `/usr/share/zoneinfo`. It unsets Termux's `LD_PRELOAD` before starting PRoot. The write tests create and immediately remove uniquely named temporary files; they do not alter APK database contents.
+It reports Termux identity, Alpine directory permissions, the contents of Alpine's `/bin`, shell/BusyBox/APK file presence and executability, symlink targets, and available storage. If `/bin/sh` is present and executable, it also reports PRoot identity and write tests for `/tmp`, `/lib/apk`, `/lib/apk/db`, and `/usr/share/zoneinfo`. It unsets Termux's `LD_PRELOAD` before starting PRoot. The write tests create and immediately remove uniquely named temporary files; they do not alter APK database contents. If the shell is missing, it clearly skips PRoot tests instead of stopping before collecting the remaining diagnostics.
 
 Share the complete output when investigating permission failures. Do not run `apk upgrade` or repeatedly reinstall packages until the failed write location is understood.
 
