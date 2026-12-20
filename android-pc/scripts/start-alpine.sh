@@ -19,7 +19,7 @@ fi
   exit 1
 }
 
-unset LD_PRELOAD
+# Keep the parent Termux shell's preload; disable it only for the PRoot child.
 BIND=(-b /dev -b /proc)
 if [[ -d "$HOME/storage/shared" ]]; then
   mkdir -p "$ROOT/mnt/shared"
@@ -30,7 +30,7 @@ if [[ -n "${TMPDIR:-}" && -d "$TMPDIR/.X11-unix" ]]; then
   BIND+=(-b "$TMPDIR/.X11-unix:/tmp/.X11-unix")
 fi
 
-exec "$PROOT" -0 -r "$ROOT" -w / "${BIND[@]}" \
+LD_PRELOAD= "$PROOT" -0 -r "$ROOT" -w / "${BIND[@]}" \
   /bin/busybox sh -c '
     export HOME=/root
     export TERM="$1"
