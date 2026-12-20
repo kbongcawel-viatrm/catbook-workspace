@@ -4,11 +4,11 @@
 # termux-exec to launch binaries stored under $PREFIX on Android 10+.
 set -u
 
-ROOT="\${ALPINE_DIR:-$HOME/alpine}"
-PREFIX_DIR="\${PREFIX:-/data/data/com.termux/files/usr}"
+ROOT="${ALPINE_DIR:-$HOME/alpine}"
+PREFIX_DIR="${PREFIX:-/data/data/com.termux/files/usr}"
 TOYBOX="/system/bin/toybox"
 DUMPSYS="/system/bin/dumpsys"
-LD_VALUE="\${LD_PRELOAD-}"
+LD_VALUE="${LD_PRELOAD-}"
 
 say() { printf '%s\n' "$*"; }
 android() {
@@ -28,7 +28,7 @@ say "=== Termux runtime (environment preserved) ==="
 say "HOME=$HOME"
 say "PREFIX=$PREFIX_DIR"
 say "PATH=$PATH"
-say "LD_PRELOAD=\${LD_VALUE:-<unset>}"
+say "LD_PRELOAD=${LD_VALUE:-<unset>}"
 if [[ -n "$LD_VALUE" ]]; then
   case "$LD_VALUE" in
     *termux-exec*) say "TERMUX_EXEC_PRELOAD=PRESENT" ;;
@@ -90,7 +90,7 @@ say ""
 say "=== Git fetch helper ==="
 if [[ -n "$LD_VALUE" && -x "$PREFIX_DIR/bin/git" ]]; then
   GIT_EXEC_PATH="$("$PREFIX_DIR/bin/git" --exec-path 2>/dev/null || true)"
-  say "GIT_EXEC_PATH=\${GIT_EXEC_PATH:-<unavailable>}"
+  say "GIT_EXEC_PATH=${GIT_EXEC_PATH:-<unavailable>}"
   if [[ -n "$GIT_EXEC_PATH" ]]; then
     for helper in git-fetch git-remote-https git-remote-http; do
       android_stat "$GIT_EXEC_PATH/$helper"
