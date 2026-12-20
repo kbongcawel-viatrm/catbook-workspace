@@ -32,7 +32,7 @@ If `make` is unavailable, use the Bash commands below directly.
 
 Termux has distinct distribution channels (for example, GitHub, F-Droid and Google Play). Do not mix an APK from one channel with package repositories from another. A known PRoot failure documented in [termux/proot issue #422](https://github.com/termux/proot/issues/422) was traced to a GitHub Termux APK combined with packages from `https://termux.net`; the reported PRoot version was `5.1.107.80`. That issue is a strong match for the errors seen during this project, but the TV's exact app build and repository combination still needs confirmation.
 
-The app release, target SDK, active APT sources, and installed `proot`/`termux-exec` versions are collected by `scripts/diagnose-proot.sh`. Run that script only after opening a fresh Termux session.
+The app release, app version, target SDK, Android package installer, device ABI, active APT sources, and installed `proot`/`termux-exec` versions are collected by `scripts/diagnose-proot.sh`. Run that script only after opening a fresh Termux session.
 
 **Do not manually run `unset LD_PRELOAD` in the interactive Termux shell.** Termux uses `termux-exec` through `LD_PRELOAD` for app-data executable compatibility on modern Android. The Alpine scripts now clear it only for the PRoot child process, leaving the parent Termux shell able to run Termux tools. Fully close and reopen Termux to restore its normal login environment if a previous command unset it.
 
