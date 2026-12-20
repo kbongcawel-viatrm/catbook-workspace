@@ -2,6 +2,10 @@
 set -Eeuo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 SCRIPT="$ROOT/scripts/install-alpine.sh"
+DIAGNOSTIC="$ROOT/scripts/diagnose-proot.sh"
+[[ -f "$DIAGNOSTIC" ]]
+bash -n "$DIAGNOSTIC"
+grep -q '/lib/apk/db/proot-diagnostic-test' "$DIAGNOSTIC"
 [[ -x "$SCRIPT" ]]
 bash -n "$SCRIPT"
 help="$(bash "$SCRIPT" --help)"
