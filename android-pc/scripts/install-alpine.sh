@@ -62,6 +62,8 @@ if [[ -e "$ALPINE_DIR" ]]; then
   if [[ "$GUI" == 1 && "$FORCE" == 0 && -x "$ALPINE_DIR/bin/sh" ]]; then
     pkg update -y
     pkg install -y proot curl tar coreutils
+    # Prevent Termux's termux-exec preload from rewriting paths inside PRoot.
+    unset LD_PRELOAD
     proot -0 -r "$ALPINE_DIR" -w /root -b /dev -b /proc /bin/sh -c \
       'apk update && apk add --no-cache netsurf openbox xterm dbus fontconfig ttf-dejavu'
     log "GUI packages installed; configure Termux:X11 separately (see README)."
@@ -102,6 +104,8 @@ REPOS
 printf '%s\n' 'export LANG=C.UTF-8' 'export EDITOR=nano' > "$ALPINE_DIR/etc/profile.d/termux.sh"
 
 run_alpine(){
+  # termux-exec can rewrite absolute paths before PRoot resolves them.
+  unset LD_PRELOAD
   proot -0 -r "$ALPINE_DIR" -w /root -b /dev -b /proc \
     /bin/sh -c 'export HOME=/root TERM="$1"; exec /bin/sh -c "$2"' \
     sh "${TERM:-xterm-256color}" "$1"
