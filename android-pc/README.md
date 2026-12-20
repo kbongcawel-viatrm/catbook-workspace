@@ -80,6 +80,26 @@ firefox
 
 The X11 socket must be passed into PRoot by the launcher for this path to work; check the launcher script and the current Termux:X11 documentation if the display cannot connect. Rendering/performance depends on the Termux:X11 release, Android graphics drivers and memory. **No GPU acceleration, hardware video decoding, or stable graphical performance is promised.** With 2 GB RAM, close other apps and avoid heavy pages. Firefox and its dependencies can consume substantial storage on an 8 GB device.
 
+## Recover an existing Alpine rootfs and launch
+
+If the rootfs was extracted but the original installer stopped before creating `~/start-alpine`, run these commands from the repository's `android-pc` directory in Termux:
+
+```sh
+unset LD_PRELOAD
+bash scripts/diagnose-proot.sh
+bash scripts/recover-alpine.sh
+```
+
+The recovery script uses BusyBox directly inside PRoot, updates Alpine repositories, installs the base command-line packages and timezone database, verifies `/usr/share/zoneinfo/Asia/Manila`, and installs the standalone launcher at `~/start-alpine`. It does not delete or re-extract the existing rootfs.
+
+Start Alpine:
+
+```sh
+~/start-alpine
+```
+
+The launcher is also maintained in the repository as `scripts/start-alpine.sh`. It clears Termux's `LD_PRELOAD`, binds `/dev` and `/proc`, optionally binds shared storage and the Termux:X11 socket, and starts the Alpine BusyBox shell.
+
 ## Launch and use
 
 ```sh
