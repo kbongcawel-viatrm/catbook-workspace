@@ -1,11 +1,11 @@
 #!/data/data/com.termux/files/usr/bin/bash
 # Non-destructive Termux/Alpine diagnostic. Never unset LD_PRELOAD.
 set -u
-ROOT="\${ALPINE_DIR:-$HOME/alpine}"
-PREFIX_DIR="\${PREFIX:-/data/data/com.termux/files/usr}"
+ROOT="${ALPINE_DIR:-$HOME/alpine}"
+PREFIX_DIR="${PREFIX:-/data/data/com.termux/files/usr}"
 TOYBOX=/system/bin/toybox
 DUMPSYS=/system/bin/dumpsys
-LD_VALUE="\${LD_PRELOAD-}"
+LD_VALUE="${LD_PRELOAD-}"
 say() { printf '%s\n' "$*"; }
 android() { LD_PRELOAD= LD_LIBRARY_PATH= PATH=/system/bin "$@"; }
 android_file() {
@@ -17,7 +17,7 @@ say "=== Termux session ==="
 say "HOME=$HOME"
 say "PREFIX=$PREFIX_DIR"
 say "PATH=$PATH"
-say "LD_PRELOAD=\${LD_VALUE:-<unset>}"
+say "LD_PRELOAD=${LD_VALUE:-<unset>}"
 if [[ -n "$LD_VALUE" ]]; then
   case "$LD_VALUE" in *termux-exec*) say "TERMUX_EXEC_PRELOAD=PRESENT";; *) say "TERMUX_EXEC_PRELOAD=NONSTANDARD";; esac
 else
@@ -38,15 +38,15 @@ else say "Android dumpsys/toybox unavailable"; fi
 say ""
 say "=== Termux app environment markers ==="
 for name in TERMUX_APP__APK_RELEASE TERMUX_APP__APP_VERSION_NAME TERMUX_APP__TARGET_SDK TERMUX_EXEC__PROC_SELF_EXE TERMUX_EXEC__SYSTEM_LINKER_EXEC__MODE; do
-  eval 'value=\${'"$name"'-}'
-  say "$name=\${value:-<unset>}"
+  eval 'value=${'"$name"'-}'
+  say "$name=${value:-<unset>}"
 done
 say ""
 say "=== Termux package metadata ==="
 if [[ -n "$LD_VALUE" ]]; then
   if [[ -x "$PREFIX_DIR/bin/termux-info" ]]; then "$PREFIX_DIR/bin/termux-info" 2>&1; else say "termux-info not installed"; fi
   if [[ -x "$PREFIX_DIR/bin/dpkg-query" ]]; then
-    "$PREFIX_DIR/bin/dpkg-query" -W -f='\${binary:Package} \${Version}\n' proot termux-exec termux-tools proot-distro 2>&1 || true
+    "$PREFIX_DIR/bin/dpkg-query" -W -f='${binary:Package} ${Version}\n' proot termux-exec termux-tools proot-distro 2>&1 || true
   fi
   if [[ -x "$PREFIX_DIR/bin/apt-cache" ]]; then
     "$PREFIX_DIR/bin/apt-cache" policy proot termux-exec termux-tools proot-distro 2>&1 || true
@@ -69,7 +69,7 @@ if [[ -n "$LD_VALUE" ]]; then
     binary="$PREFIX_DIR/bin/$name"
     if [[ -x "$binary" ]]; then
       if output="$("$binary" --version 2>&1)"; then
-        first_line="\${output%%$'\n'*}"
+        first_line="${output%%$'\n'*}"
         say "EXECUTION PASS: $name"; say "$first_line"
       else rc=$?; say "EXECUTION FAIL: $name exit=$rc"; say "$output"; fi
     else say "MISSING/NOT EXECUTABLE: $binary"; fi
@@ -81,7 +81,7 @@ say ""
 say "=== Git helper permissions ==="
 if [[ -n "$LD_VALUE" && -x "$PREFIX_DIR/bin/git" ]]; then
   git_exec_path="$("$PREFIX_DIR/bin/git" --exec-path 2>/dev/null || true)"
-  say "GIT_EXEC_PATH=\${git_exec_path:-<unavailable>}"
+  say "GIT_EXEC_PATH=${git_exec_path:-<unavailable>}"
   if [[ -n "$git_exec_path" ]]; then for helper in git-fetch git-remote-https git-remote-http; do android_file "$git_exec_path/$helper"; done; fi
 else say "SKIPPED: normal Termux environment is not available."; fi
 say ""
