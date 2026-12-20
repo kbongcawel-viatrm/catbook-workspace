@@ -181,3 +181,26 @@ Do not use `--force` unless you intentionally want to delete the existing `$HOME
 - Termux: https://github.com/termux/termux-app
 - PRoot: https://proot-me.github.io/
 - Termux:X11: https://github.com/termux/termux-x11
+
+
+## Git fetch/pull recovery
+
+If Git reports `cannot exec 'fetch': Permission denied`, first restore the normal Termux execution environment. Android 10+ blocks direct execution of files under app data; Termux's `termux-exec` preload intercepts those executions. Do not unset `LD_PRELOAD` in the interactive Termux session.
+
+Run the committed read-only probe:
+
+```sh
+cd ~/catbook-workspace/android-pc
+bash scripts/probe-termux-git.sh
+```
+
+If it reports that `LD_PRELOAD` is unset, fully exit/force-stop Termux and reopen the app so its normal startup environment is restored. Do not manually grant Android storage permissions to fix this; the repository and Alpine rootfs belong under Termux's private `$HOME`, not shared storage.
+
+Once the probe reports a passing transport check, update the checkout explicitly in two stages:
+
+```sh
+git fetch origin android-pc
+git pull --ff-only origin android-pc
+```
+
+The probe uses `git ls-remote` (read-only) to test the Git transport helper before any fetch or working-tree update. It does not reset, clean, overwrite, or delete local files.
