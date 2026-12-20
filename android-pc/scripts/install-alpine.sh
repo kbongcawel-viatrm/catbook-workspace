@@ -1,15 +1,15 @@
 #!/data/data/com.termux/files/usr/bin/bash
 # Alpine aarch64 userspace installer for Termux + PRoot; no Android system writes.
 set -Eeuo pipefail
-NAME="\${0##*/}"
-VERSION="\${ALPINE_VERSION:-3.25.1}"
+NAME="${0##*/}"
+VERSION="${ALPINE_VERSION:-3.25.1}"
 ARCH=aarch64
 BASE="https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/$ARCH"
 ROOTFS="alpine-minirootfs-$VERSION-$ARCH.tar.gz"
 URL="$BASE/$ROOTFS"
-PREFIX_DIR="\${PREFIX:-/data/data/com.termux/files/usr}"
-ALPINE_DIR="\${ALPINE_DIR:-$HOME/alpine}"
-WORK="\${WORK_DIR:-$HOME/.cache/alpine-installer}"
+PREFIX_DIR="${PREFIX:-/data/data/com.termux/files/usr}"
+ALPINE_DIR="${ALPINE_DIR:-$HOME/alpine}"
+WORK="${WORK_DIR:-$HOME/.cache/alpine-installer}"
 START="$HOME/start-alpine"
 GUI=0 DRY=0 FORCE=0
 
@@ -36,7 +36,7 @@ while (($#)); do
   shift
 done
 
-[[ -n "\${PREFIX:-}" && -d "$PREFIX_DIR" ]] || die "Run inside Termux; PREFIX is not set."
+[[ -n "${PREFIX:-}" && -d "$PREFIX_DIR" ]] || die "Run inside Termux; PREFIX is not set."
 [[ "$(uname -m)" == aarch64 || "$(uname -m)" == arm64 ]] || die "Expected aarch64; got $(uname -m)."
 [[ -x "$PREFIX_DIR/bin/pkg" ]] || die "Termux pkg command not found."
 for c in pkg curl tar sha256sum proot; do
@@ -78,7 +78,7 @@ curl --fail --location --retry 3 --connect-timeout 20 -o "$CHECKSUM" "$URL.sha25
 EXPECTED="$(awk 'NR==1 {print $1}' "$CHECKSUM")"
 [[ "$EXPECTED" =~ ^[[:xdigit:]]{64}$ ]] || die "Invalid SHA-256 file."
 ACTUAL="$(sha256sum "$ARCHIVE" | awk '{print $1}')"
-[[ "\${ACTUAL,,}" == "\${EXPECTED,,}" ]] || die "Alpine archive SHA-256 mismatch."
+[[ "${ACTUAL,,}" == "${EXPECTED,,}" ]] || die "Alpine archive SHA-256 mismatch."
 log "Archive checksum verified."
 
 mkdir -p "$STAGING"
@@ -95,7 +95,7 @@ printf '%s\n' 'export LANG=C.UTF-8' 'export EDITOR=nano' > "$ALPINE_DIR/etc/prof
 
 run_alpine(){
   proot -0 -r "$ALPINE_DIR" -w /root -b /dev -b /proc \
-    /usr/bin/env HOME=/root TERM="\${TERM:-xterm-256color}" /bin/sh -c "$1"
+    /usr/bin/env HOME=/root TERM="${TERM:-xterm-256color}" /bin/sh -c "$1"
 }
 run_alpine 'apk update && apk upgrade && apk add --no-cache ca-certificates tzdata bash busybox-extras curl wget nano git lynx neofetch || apk add --no-cache ca-certificates tzdata bash busybox-extras curl wget nano git lynx fastfetch'
 if [[ "$GUI" == 1 ]]; then
@@ -105,7 +105,7 @@ fi
 cat > "$START" <<'LAUNCH'
 #!/data/data/com.termux/files/usr/bin/bash
 set -Eeuo pipefail
-ROOT="\${ALPINE_DIR:-$HOME/alpine}"
+ROOT="${ALPINE_DIR:-$HOME/alpine}"
 [[ -x "$PREFIX/bin/proot" ]] || { echo 'Missing proot: pkg install proot' >&2; exit 1; }
 [[ -x "$ROOT/bin/sh" ]] || { echo "Alpine rootfs not found: $ROOT" >&2; exit 1; }
 unset LD_PRELOAD
@@ -114,8 +114,12 @@ if [[ -d "$HOME/storage/shared" ]]; then
   mkdir -p "$ROOT/mnt/shared"
   BIND+=(-b "$HOME/storage/shared:/mnt/shared")
 fi
-exec proot -0 -r "$ROOT" -w /root "\${BIND[@]}" \
-  /usr/bin/env HOME=/root TERM="\${TERM:-xterm-256color}" /bin/bash -l
+if [[ -n "${TMPDIR:-}" && -d "$TMPDIR/.X11-unix" ]]; then
+  mkdir -p "$ROOT/tmp/.X11-unix"
+  BIND+=(-b "$TMPDIR/.X11-unix:/tmp/.X11-unix")
+fi
+exec proot -0 -r "$ROOT" -w /root "${BIND[@]}" \
+  /usr/bin/env HOME=/root TERM="${TERM:-xterm-256color}" DISPLAY="${DISPLAY:-:0}" /bin/bash -l
 LAUNCH
 chmod 700 "$START"
 log "Installation complete. Launch Alpine with: $START"
