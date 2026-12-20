@@ -62,9 +62,8 @@ if [[ -e "$ALPINE_DIR" ]]; then
   if [[ "$GUI" == 1 && "$FORCE" == 0 && -x "$ALPINE_DIR/bin/sh" ]]; then
     pkg update -y
     pkg install -y proot curl tar coreutils
-    # Prevent Termux's termux-exec preload from rewriting paths inside PRoot.
-    unset LD_PRELOAD
-    proot -0 -r "$ALPINE_DIR" -w /root -b /dev -b /proc /bin/sh -c \
+    # Disable termux-exec only in the PRoot child; preserve the parent Termux shell.
+    LD_PRELOAD= "$PREFIX_DIR/bin/proot" -0 -r "$ALPINE_DIR" -w /root -b /dev -b /proc /bin/sh -c \
       'export PATH=/sbin:/usr/sbin:/bin:/usr/bin; apk update && apk add --no-cache netsurf openbox xterm dbus fontconfig ttf-dejavu'
     log "GUI packages installed; configure Termux:X11 separately (see README)."
     exit 0
@@ -104,9 +103,8 @@ REPOS
 printf '%s\n' 'export LANG=C.UTF-8' 'export EDITOR=nano' > "$ALPINE_DIR/etc/profile.d/termux.sh"
 
 run_alpine(){
-  # termux-exec can rewrite absolute paths before PRoot resolves them.
-  unset LD_PRELOAD
-  proot -0 -r "$ALPINE_DIR" -w /root -b /dev -b /proc \
+  # Disable termux-exec only in the PRoot child; preserve this installer process.
+  LD_PRELOAD= "$PREFIX_DIR/bin/proot" -0 -r "$ALPINE_DIR" -w /root -b /dev -b /proc \
     /bin/sh -c 'export HOME=/root TERM="$1" PATH=/sbin:/usr/sbin:/bin:/usr/bin; exec /bin/sh -c "$2"' \
     sh "${TERM:-xterm-256color}" "$1"
 }
@@ -119,9 +117,10 @@ cat > "$START" <<'LAUNCH'
 #!/data/data/com.termux/files/usr/bin/bash
 set -Eeuo pipefail
 ROOT="${ALPINE_DIR:-$HOME/alpine}"
-[[ -x "$PREFIX/bin/proot" ]] || { echo 'Missing proot: pkg install proot' >&2; exit 1; }
-[[ -x "$ROOT/bin/sh" ]] || { echo "Alpine rootfs not found: $ROOT" >&2; exit 1; }
-unset LD_PRELOAD
+PREFIX_DIR="${PREFIX:-/data/data/com.termux/files/usr}"
+PROOT="$PREFIX_DIR/bin/proot"
+[[ -x "$PROOT" ]] || { echo 'Missing proot: pkg install proot' >&2; exit 1; }
+[[ -x "$ROOT/bin/busybox" ]] || { echo "Alpine rootfs or BusyBox not found: $ROOT" >&2; exit 1; }
 BIND=(-b /dev -b /proc)
 if [[ -d "$HOME/storage/shared" ]]; then
   mkdir -p "$ROOT/mnt/shared"
@@ -131,7 +130,7 @@ if [[ -n "${TMPDIR:-}" && -d "$TMPDIR/.X11-unix" ]]; then
   mkdir -p "$ROOT/tmp/.X11-unix"
   BIND+=(-b "$TMPDIR/.X11-unix:/tmp/.X11-unix")
 fi
-exec proot -0 -r "$ROOT" -w /root "${BIND[@]}" \
+LD_PRELOAD= "$PROOT" -0 -r "$ROOT" -w /root "${BIND[@]}" \
   /bin/sh -c 'export HOME=/root TERM="$1" DISPLAY="$2" PATH=/sbin:/usr/sbin:/bin:/usr/bin; exec /bin/bash -l' \
   sh "${TERM:-xterm-256color}" "${DISPLAY:-:0}"
 LAUNCH
