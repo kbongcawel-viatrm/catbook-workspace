@@ -4,13 +4,6 @@ set -Eeuo pipefail
 NAME="${0##*/}"
 VERSION="${ALPINE_VERSION:-3.25.1}"
 ARCH=
-HOST_ARCH="$(dpkg --print-architecture 2>/dev/null || true)"
-KERNEL_ARCH="$(uname -m)"
-case "$HOST_ARCH:$KERNEL_ARCH" in
-  aarch64:aarch64|aarch64:arm64) ARCH=aarch64 ;;
-  arm:armv7l|arm:armv8l|arm:arm) ARCH=armv7 ;;
-  *) die "Unsupported Termux/kernel architecture: package=$HOST_ARCH kernel=$KERNEL_ARCH (supported: armv7 32-bit or aarch64 64-bit)." ;;
-esac
 BASE="https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/$ARCH"
 ROOTFS="alpine-minirootfs-$VERSION-$ARCH.tar.gz"
 URL="$BASE/$ROOTFS"
@@ -22,6 +15,15 @@ GUI=0 DRY=0 FORCE=0
 
 log(){ printf '[%s] %s\n' "$NAME" "$*"; }
 die(){ printf '[%s] ERROR: %s\n' "$NAME" "$*" >&2; exit 1; }
+
+ARCH=
+HOST_ARCH="$(dpkg --print-architecture 2>/dev/null || true)"
+KERNEL_ARCH="$(uname -m)"
+case "$HOST_ARCH:$KERNEL_ARCH" in
+  aarch64:aarch64|aarch64:arm64) ARCH=aarch64 ;;
+  arm:armv7l|arm:armv8l|arm:arm) ARCH=armv7 ;;
+  *) die "Unsupported Termux/kernel architecture: package=$HOST_ARCH kernel=$KERNEL_ARCH (supported: armv7 32-bit or aarch64 64-bit)." ;;
+esac
 usage(){
   cat <<EOF
 Usage: $NAME [--gui] [--dry-run] [--force] [--help]
