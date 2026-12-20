@@ -65,7 +65,7 @@ if [[ -e "$ALPINE_DIR" ]]; then
     # Prevent Termux's termux-exec preload from rewriting paths inside PRoot.
     unset LD_PRELOAD
     proot -0 -r "$ALPINE_DIR" -w /root -b /dev -b /proc /bin/sh -c \
-      'apk update && apk add --no-cache netsurf openbox xterm dbus fontconfig ttf-dejavu'
+      'export PATH=/sbin:/usr/sbin:/bin:/usr/bin; apk update && apk add --no-cache netsurf openbox xterm dbus fontconfig ttf-dejavu'
     log "GUI packages installed; configure Termux:X11 separately (see README)."
     exit 0
   fi
@@ -107,7 +107,7 @@ run_alpine(){
   # termux-exec can rewrite absolute paths before PRoot resolves them.
   unset LD_PRELOAD
   proot -0 -r "$ALPINE_DIR" -w /root -b /dev -b /proc \
-    /bin/sh -c 'export HOME=/root TERM="$1"; exec /bin/sh -c "$2"' \
+    /bin/sh -c 'export HOME=/root TERM="$1" PATH=/sbin:/usr/sbin:/bin:/usr/bin; exec /bin/sh -c "$2"' \
     sh "${TERM:-xterm-256color}" "$1"
 }
 run_alpine 'apk update && apk upgrade && apk add --no-cache ca-certificates tzdata bash busybox-extras curl wget nano git lynx neofetch || apk add --no-cache ca-certificates tzdata bash busybox-extras curl wget nano git lynx fastfetch'
@@ -132,7 +132,7 @@ if [[ -n "${TMPDIR:-}" && -d "$TMPDIR/.X11-unix" ]]; then
   BIND+=(-b "$TMPDIR/.X11-unix:/tmp/.X11-unix")
 fi
 exec proot -0 -r "$ROOT" -w /root "${BIND[@]}" \
-  /bin/sh -c 'export HOME=/root TERM="$1" DISPLAY="$2"; exec /bin/bash -l' \
+  /bin/sh -c 'export HOME=/root TERM="$1" DISPLAY="$2" PATH=/sbin:/usr/sbin:/bin:/usr/bin; exec /bin/bash -l' \
   sh "${TERM:-xterm-256color}" "${DISPLAY:-:0}"
 LAUNCH
 chmod 700 "$START"
