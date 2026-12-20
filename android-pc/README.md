@@ -21,10 +21,22 @@ Run the following **inside Termux**, not in Android's restricted `adb shell`:
 ```sh
 pkg update -y
 pkg install -y git bash curl tar coreutils proot make
-termux-setup-storage   # optional; approve the Android permission prompt
+
+# Shared storage is optional and not required for Alpine installation.
+# Do not run termux-setup-storage if it closes Termux; skip it for now.
 ```
 
 If `make` is unavailable, use the Bash commands below directly.
+
+## Termux app and package repository must match
+
+Termux has distinct distribution channels (for example, GitHub, F-Droid and Google Play). Do not mix an APK from one channel with package repositories from another. A known PRoot failure documented in [termux/proot issue #422](https://github.com/termux/proot/issues/422) was traced to a GitHub Termux APK combined with packages from `https://termux.net`; the reported PRoot version was `5.1.107.80`. That issue is a strong match for the errors seen during this project, but the TV's exact app build and repository combination still needs confirmation.
+
+The app release, target SDK, active APT sources, and installed `proot`/`termux-exec` versions are collected by `scripts/diagnose-proot.sh`. Run that script only after opening a fresh Termux session.
+
+**Do not manually run `unset LD_PRELOAD` in the interactive Termux shell.** Termux uses `termux-exec` through `LD_PRELOAD` for app-data executable compatibility on modern Android. The Alpine scripts now clear it only for the PRoot child process, leaving the parent Termux shell able to run Termux tools. Fully close and reopen Termux to restore its normal login environment if a previous command unset it.
+
+Do not uninstall Termux or change package repositories until the diagnostic identifies the app release and package feed. Back up `$HOME` before any app replacement because uninstalling Termux removes its private app data.
 
 ## Install Alpine
 
@@ -85,7 +97,6 @@ The X11 socket must be passed into PRoot by the launcher for this path to work; 
 If the rootfs was extracted but the original installer stopped before creating `~/start-alpine`, run these commands from the repository's `android-pc` directory in Termux:
 
 ```sh
-unset LD_PRELOAD
 bash scripts/diagnose-proot.sh
 bash scripts/recover-alpine.sh
 ```
@@ -98,7 +109,7 @@ Start Alpine:
 ~/start-alpine
 ```
 
-The launcher is also maintained in the repository as `scripts/start-alpine.sh`. It clears Termux's `LD_PRELOAD`, binds `/dev` and `/proc`, optionally binds shared storage and the Termux:X11 socket, and starts the Alpine BusyBox shell.
+The launcher is also maintained in the repository as `scripts/start-alpine.sh`. It clears Termux's `LD_PRELOAD` only for the PRoot child, binds `/dev` and `/proc`, optionally binds shared storage and the Termux:X11 socket, and starts the Alpine BusyBox shell. The installer and recovery script use the same child-scoped handling.
 
 ## Launch and use
 
@@ -139,7 +150,7 @@ cd ~/catbook-workspace/android-pc
 bash scripts/diagnose-proot.sh
 ```
 
-It reports Termux identity, Alpine directory permissions, the contents of Alpine's `/bin`, shell/BusyBox/APK file presence and executability, symlink targets, and available storage. If `/bin/sh` is present and executable, it also reports PRoot identity and write tests for `/tmp`, `/lib/apk`, `/lib/apk/db`, and `/usr/share/zoneinfo`. It unsets Termux's `LD_PRELOAD` before starting PRoot. The write tests create and immediately remove uniquely named temporary files; they do not alter APK database contents. If the shell is missing, it clearly skips PRoot tests instead of stopping before collecting the remaining diagnostics.
+It preserves the Termux login environment and reports the Termux APK release, app version and target SDK, `LD_PRELOAD` state, installed `proot`/`termux-exec` package versions, APT package policy, active APT source files, Git fetch-helper paths, Android `/data` mount information, Alpine rootfs files, and whether Termux binaries actually execute. It intentionally does **not** start PRoot or run APK update/install commands. This avoids interpreting host executable failures as Alpine permission errors and avoids modifying the rootfs during diagnosis.
 
 Share the complete output when investigating permission failures. Do not run `apk upgrade` or repeatedly reinstall packages until the failed write location is understood.
 
@@ -162,7 +173,9 @@ Do not use `--force` unless you intentionally want to delete the existing `$HOME
 
 ## References
 
-- LinuxNDrOID guide: https://www.linuxndroid.com/2020/09/how-to-install-alpine-os-on-android.html?m=1
+- LinuxNDrOID guide (September 15, 2020; legacy Andronix script, Alpine 3.10.3 and ARMHF selection): https://www.linuxndroid.com/2020/09/how-to-install-alpine-os-on-android.html?m=1
+- Termux execution environment and app-data execution restrictions: https://github.com/termux/termux-packages/wiki/Termux-execution-environment
+- Termux PRoot mixed app/repository issue: https://github.com/termux/proot/issues/422
 - Alpine downloads: https://alpinelinux.org/downloads/
 - Alpine ARMv7 and aarch64 minirootfs: https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/armv7/ and https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/aarch64/
 - Termux: https://github.com/termux/termux-app
