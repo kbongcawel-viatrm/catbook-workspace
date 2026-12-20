@@ -11,6 +11,9 @@ grep -q -- '--gui' <<<"$help"
 grep -q 'arm:armv7l|arm:armv8l|arm:arm' "$SCRIPT"
 grep -q 'ARCH=armv7' "$SCRIPT"
 grep -q 'ARCH=aarch64' "$SCRIPT"
+# Alpine minirootfs may not contain /usr/bin/env; use its /bin/sh for environment setup.
+! grep -q '/usr/bin/env' "$SCRIPT"
+grep -q 'export HOME=/root TERM=' "$SCRIPT"
 # Verify a non-Termux host is rejected before any mutation.
 if PREFIX="" bash "$SCRIPT" --dry-run >/dev/null 2>&1; then
   echo "Expected non-Termux environment check to fail." >&2
