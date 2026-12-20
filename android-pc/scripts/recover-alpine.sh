@@ -14,9 +14,9 @@ die() { printf '[%s] ERROR: %s\n' "${0##*/}" "$*" >&2; exit 1; }
 [[ -x "$PROOT" ]] || PROOT="$(command -v proot 2>/dev/null || true)"
 [[ -n "$PROOT" && -x "$PROOT" ]] || die "PRoot is missing. Run: pkg install proot"
 
-unset LD_PRELOAD
 log "Updating Alpine repositories and installing base packages."
-"$PROOT" -0 -r "$ROOT" -w / -b /dev -b /proc /bin/busybox sh -c '
+# Clear termux-exec only in the PRoot child; keep this Termux script functional.
+LD_PRELOAD= "$PROOT" -0 -r "$ROOT" -w / -b /dev -b /proc /bin/busybox sh -c '
   export HOME=/root
   export PATH=/sbin:/usr/sbin:/bin:/usr/bin
   set -e
