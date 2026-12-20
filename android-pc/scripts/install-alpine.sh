@@ -50,7 +50,8 @@ URL="$BASE/$ROOTFS"
 command -v pkg >/dev/null 2>&1 || die "Termux pkg command is unavailable."
 
 if [[ "$DRY" == 1 ]]; then
-  log "Termux architecture checks passed: package=$HOST_ARCH kernel=$KERNEL_ARCH Alpine=$ARCH."\n  log "The installer will install curl, tar, coreutils and proot."
+  log "Termux architecture checks passed: package=$HOST_ARCH kernel=$KERNEL_ARCH Alpine=$ARCH."
+  log "The installer will install curl, tar, coreutils and proot."
   log "Would fetch $URL, verify SHA-256, and extract to $ALPINE_DIR."
   log "Would install Alpine: ca-certificates tzdata bash busybox-extras curl wget nano git lynx neofetch (fastfetch fallback)."
   [[ "$GUI" == 1 ]] && log "Would add NetSurf/Openbox/Xterm/DBus/fonts."
