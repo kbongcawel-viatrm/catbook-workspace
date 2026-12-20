@@ -1,6 +1,6 @@
 # Alpine Linux on Xiaomi Mi TV Stick 4K (MiTV-AYFR0)
 
-This installs an **Alpine Linux aarch64 userspace** inside Termux using PRoot. It does not replace Android, boot a separate kernel, repartition storage, or flash firmware. Alpine applications use the Android host kernel.
+This installs an **Alpine Linux userspace matching the Termux ABI** inside Termux using PRoot. The installer selects Alpine `armv7` for 32-bit ARM Termux (`dpkg --print-architecture` = `arm`, as on this device) and `aarch64` for 64-bit Termux. It does not replace Android, boot a separate kernel, repartition storage, or flash firmware. Alpine applications use the Android host kernel.
 
 ## Target device
 
@@ -43,7 +43,7 @@ make dry-run
 make install
 ```
 
-The installer checks Termux and aarch64, installs host dependencies, downloads the official Alpine 3.25.1 aarch64 minirootfs, verifies SHA-256, extracts it to `$HOME/alpine`, configures v3.25 repositories and DNS, and installs the base packages. Re-running without `--force` preserves an existing rootfs and exits.
+The installer checks Termux and detects its package/kernel architecture, installs host dependencies, downloads the official Alpine 3.25.1 `armv7` or `aarch64` minirootfs as appropriate, verifies SHA-256, extracts it to `$HOME/alpine`, configures v3.25 repositories and DNS, and installs the base packages. Re-running without `--force` preserves an existing rootfs and exits.
 
 ## Installed packages
 
@@ -55,7 +55,7 @@ Base packages: `ca-certificates`, `tzdata`, `bash`, `busybox-extras`, `curl`, `w
 bash scripts/install-alpine.sh --gui
 ```
 
-This installs `netsurf`, `openbox`, `xterm`, `dbus`, `fontconfig`, and `ttf-dejavu`. NetSurf is the lightweight graphical browser (5.8 MiB installed in Alpine v3.25 aarch64); it is best suited to simpler pages and is not a Chromium-equivalent for modern web apps. Firefox is available as a larger optional alternative (`apk add firefox`, about 252 MiB installed). It does **not** make a desktop appear automatically. A separate Termux:X11 Android APK and Termux host package are required. In Termux, install the host package from the X11 repository:
+This installs `netsurf`, `openbox`, `xterm`, `dbus`, `fontconfig`, and `ttf-dejavu`. NetSurf is the lightweight graphical browser; it is best suited to simpler pages and is not a Chromium-equivalent for modern web apps. Firefox is available as a larger optional alternative (`apk add firefox`, about 252 MiB installed). It does **not** make a desktop appear automatically. A separate Termux:X11 Android APK and Termux host package are required. In Termux, install the host package from the X11 repository:
 
 ```sh
 pkg install x11-repo
@@ -124,14 +124,14 @@ Do not use `--force` unless you intentionally want to delete the existing `$HOME
 
 - PRoot is not a VM or native Linux boot. It uses the Android kernel and cannot provide a separate kernel, systemd boot, kernel modules, or privileged device access.
 - The installer does not configure a complete desktop session or Android hardware acceleration.
-- The script targets a 64-bit Termux userspace and stops if `uname -m` is not `aarch64`/`arm64`.
+- The script supports 32-bit ARM Termux (`arm` package architecture with `armv7l`/`armv8l`/`arm` kernel report) using Alpine `armv7`, and 64-bit Termux (`aarch64`) using Alpine `aarch64`. Other combinations are rejected.
 - Alpine minirootfs is pinned to 3.25.1 and repositories to v3.25. Review/update both together when upgrading.
 
 ## References
 
 - LinuxNDrOID guide: https://www.linuxndroid.com/2020/09/how-to-install-alpine-os-on-android.html?m=1
 - Alpine downloads: https://alpinelinux.org/downloads/
-- Alpine aarch64 minirootfs: https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/aarch64/
+- Alpine aarch64 minirootfs: https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/armv7/ and https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/aarch64/
 - Termux: https://github.com/termux/termux-app
 - PRoot: https://proot-me.github.io/
 - Termux:X11: https://github.com/termux/termux-x11
