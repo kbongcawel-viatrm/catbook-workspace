@@ -27,20 +27,35 @@ else
 fi
 
 printf '\n%s\n' "=== Shell and BusyBox checks ==="
+guest_executable() {
+  local path="$1" target resolved
+  if [[ -L "$path" ]]; then
+    target="$(readlink "$path" 2>/dev/null || true)"
+    if [[ "$target" = /* ]]; then
+      resolved="$ROOT$target"
+    else
+      resolved="$(dirname "$path")/$target"
+    fi
+    [[ -f "$resolved" && -x "$resolved" ]]
+  else
+    [[ -f "$path" && -x "$path" ]]
+  fi
+}
+
 for path in "$ROOT/bin/sh" "$ROOT/bin/ash" "$ROOT/bin/busybox" \
             "$ROOT/usr/bin/busybox" "$ROOT/sbin/apk"; do
   if [[ -e "$path" || -L "$path" ]]; then
     ls -la "$path"
-    if [[ -x "$path" ]]; then
-      printf 'EXECUTABLE: %s\n' "$path"
+    if guest_executable "$path"; then
+      printf "EXECUTABLE IN ROOTFS: %s\\n" "$path"
     else
-      printf 'NOT EXECUTABLE: %s\n' "$path"
+      printf "NOT EXECUTABLE IN ROOTFS: %s\\n" "$path"
     fi
     if [[ -L "$path" ]]; then
-      printf 'SYMLINK TARGET: %s\n' "$(readlink "$path" 2>/dev/null || true)"
+      printf "SYMLINK TARGET: %s\\n" "$(readlink "$path" 2>/dev/null || true)"
     fi
   else
-    printf 'MISSING: %s\n' "$path"
+    printf "MISSING: %s\\n" "$path"
   fi
 done
 
@@ -56,8 +71,8 @@ if [[ -z "$PROOT" || ! -x "$PROOT" ]]; then
   exit 1
 fi
 
-if [[ ! -x "$ROOT/bin/sh" ]]; then
-  printf '\nSKIP: PRoot identity/write tests; Alpine /bin/sh is missing or not executable.\n'
+if ! guest_executable "$ROOT/bin/sh"; then
+  printf '\nSKIP: PRoot identity/write tests; Alpine /bin/sh or its rootfs target is missing/not executable.\n'
   printf 'The rootfs appears incomplete. Preserve this output; do not run apk yet.\n'
   exit 0
 fi
