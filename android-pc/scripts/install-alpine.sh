@@ -46,7 +46,6 @@ ROOTFS="alpine-minirootfs-$VERSION-$ARCH.tar.gz"
 URL="$BASE/$ROOTFS"
 
 [[ -n "${PREFIX:-}" && -d "$PREFIX_DIR" ]] || die "Run inside Termux; PREFIX is not set."
-[[ "$(uname -m)" == aarch64 || "$(uname -m)" == arm64 ]] || die "Expected aarch64; got $(uname -m)."
 [[ -x "$PREFIX_DIR/bin/pkg" ]] || die "Termux pkg command not found."
 command -v pkg >/dev/null 2>&1 || die "Termux pkg command is unavailable."
 
