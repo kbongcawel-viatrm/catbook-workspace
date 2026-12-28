@@ -198,10 +198,55 @@
         .workflow-message { padding: 16px; }
         .workflow-message .section-intro { font-size: 13px; }
       }
-      .section-brand { display: flex; justify-content: center; align-items: center; gap: 28px; margin: 0 0 34px; padding: 20px; border: 1px solid var(--surface-border); border-radius: 16px; background: var(--feature-bg); }
-      .section-brand img { display: block; width: min(100%, 230px); max-height: 82px; object-fit: contain; }
+      .section-brand {
+        display: grid;
+        grid-template-columns: 100px minmax(0, 1fr);
+        align-items: center;
+        gap: 22px;
+        margin: 0 0 34px;
+        padding: clamp(14px, 2.5vw, 24px);
+        border: 1px solid var(--surface-border);
+        border-radius: 16px;
+        background: var(--feature-bg);
+      }
+      .section-brand > img {
+        display: block;
+        width: 100%;
+        max-height: 82px;
+        object-fit: contain;
+      }
       .section-brand .section-brand-icon { width: 76px; max-height: 76px; }
-      .section-brand img:only-child { width: min(100%, 230px); }
+      .section-brand .technology-showcase {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 9px;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+      }
+      .section-brand .technology-item {
+        min-height: 78px;
+        gap: 6px;
+        padding: 8px 4px;
+        background: color-mix(in srgb, var(--mantle) 76%, transparent);
+      }
+      .section-brand .technology-item img,
+      .section-brand .technology-item svg { width: 28px; height: 28px; }
+      .section-brand .technology-item span { font-size: 9px; }
+      .section-brand .catppuccin-mark i { height: 21px; }
+      @media (max-width: 760px) {
+        .section-brand { grid-template-columns: 76px minmax(0, 1fr); gap: 12px; }
+        .section-brand .technology-showcase { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+        .section-brand .technology-item { min-height: 68px; }
+      }
+      @media (max-width: 480px) {
+        .section-brand { grid-template-columns: 1fr; }
+        .section-brand > img { width: 76px; margin: 0 auto 4px; }
+        .section-brand .technology-showcase { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      }
       .stack-intro-row { display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: center; gap: 26px; margin: 0 0 26px; }
       .stack-intro-logo { display: block; width: 100%; max-width: 112px; height: auto; object-fit: contain; }
       .stack-intro-row .section-heading { margin: 0; }
@@ -431,8 +476,62 @@
               </div>
             </div>
           </div>
-          <div class="section-brand" aria-label="Catbook Workspace branding">
+          <div class="section-brand" aria-label="Catbook Workspace branding and technology stack">
             <img class="section-brand-icon" src="./assets/tech/05-catbook-purple-icon-only.png" alt="Catbook purple icon">
+            <div class="technology-showcase" aria-label="Technologies used by Catbook Workspace">
+                        <div class="technology-item">
+                          <img src="https://cdn.simpleicons.org/github/E6EDF3" alt="GitHub" loading="lazy">
+                          <span>GitHub</span>
+                        </div>
+                        <div class="technology-item">
+                          <img src="./assets/tech/rust.svg" alt="Rust" loading="lazy">
+                          <span>Rust</span>
+                        </div>
+                        <div class="technology-item">
+                          <svg viewBox="0 0 40 40" role="img" aria-label="mdBook">
+                            <path d="M5 8.5c5-2 10-1.5 15 1.5v23c-5-3-10-3.5-15-1.5z" fill="none" stroke="#cba6f7" stroke-width="2.5" stroke-linejoin="round"/>
+                            <path d="M35 8.5c-5-2-10-1.5-15 1.5v23c5-3 10-3.5 15-1.5z" fill="none" stroke="#89b4fa" stroke-width="2.5" stroke-linejoin="round"/>
+                            <path d="M10 14h6M10 19h6M24 14h6M24 19h6" stroke="#a6adc8" stroke-width="1.8" stroke-linecap="round"/>
+                          </svg>
+                          <span>mdBook</span>
+                        </div>
+                        <div class="technology-item">
+                          <img src="./assets/tech/sass.svg" alt="Sass" loading="lazy">
+                          <span>Sass / SCSS</span>
+                        </div>
+                        <div class="technology-item">
+                          <div class="catppuccin-mark" role="img" aria-label="Catppuccin palette"><i></i><i></i><i></i><i></i></div>
+                          <span>Catppuccin</span>
+                        </div>
+                        <div class="technology-item">
+                          <img src="./assets/tech/nodedotjs.svg" alt="Node.js" loading="lazy">
+                          <span>Node.js</span>
+                        </div>
+                        <div class="technology-item">
+                          <img src="./assets/tech/handlebarsdotjs.svg" alt="Handlebars" loading="lazy">
+                          <span>Handlebars</span>
+                        </div>
+                        <div class="technology-item">
+                          <img src="https://cdn.simpleicons.org/githubactions/2088FF" alt="GitHub Actions" loading="lazy">
+                          <span>GitHub Actions</span>
+                        </div>
+                        <div class="technology-item">
+                          <img src="https://cdn.simpleicons.org/cloudflare/F38020" alt="Cloudflare" loading="lazy">
+                          <span>Cloudflare</span>
+                        </div>
+                        <div class="technology-item">
+                          <img src="https://cdn.simpleicons.org/cloudflareworkers/F38020" alt="Cloudflare Workers" loading="lazy">
+                          <span>Cloudflare Workers</span>
+                        </div>
+                        <div class="technology-item">
+                          <img src="https://cdn.simpleicons.org/pnpm/F69220" alt="pnpm" loading="lazy">
+                          <span>pnpm</span>
+                        </div>
+                        <div class="technology-item">
+                          <img src="./assets/tech/typescript.svg" alt="TypeScript" loading="lazy">
+                          <span>TypeScript</span>
+                        </div>
+                      </div>
           </div>
           <div class="section-kicker pipeline-kicker">Target CI/CD pipeline</div>
           <p class="pipeline-summary">A change moves from your workstation to GitHub, through automated build, test, and security gates, then to production only when the required checks succeed.</p>
@@ -562,60 +661,6 @@
                   <p>Continue the GitHub Actions workflow for CSS and book builds, documentation tests, and static-site publication.</p>
                 </article>
               </div>
-            </div>
-          </div>
-          <div class="technology-showcase" aria-label="Technologies used by Catbook Workspace">
-            <div class="technology-item">
-              <img src="https://cdn.simpleicons.org/github/E6EDF3" alt="GitHub" loading="lazy">
-              <span>GitHub</span>
-            </div>
-            <div class="technology-item">
-              <img src="./assets/tech/rust.svg" alt="Rust" loading="lazy">
-              <span>Rust</span>
-            </div>
-            <div class="technology-item">
-              <svg viewBox="0 0 40 40" role="img" aria-label="mdBook">
-                <path d="M5 8.5c5-2 10-1.5 15 1.5v23c-5-3-10-3.5-15-1.5z" fill="none" stroke="#cba6f7" stroke-width="2.5" stroke-linejoin="round"/>
-                <path d="M35 8.5c-5-2-10-1.5-15 1.5v23c5-3 10-3.5 15-1.5z" fill="none" stroke="#89b4fa" stroke-width="2.5" stroke-linejoin="round"/>
-                <path d="M10 14h6M10 19h6M24 14h6M24 19h6" stroke="#a6adc8" stroke-width="1.8" stroke-linecap="round"/>
-              </svg>
-              <span>mdBook</span>
-            </div>
-            <div class="technology-item">
-              <img src="./assets/tech/sass.svg" alt="Sass" loading="lazy">
-              <span>Sass / SCSS</span>
-            </div>
-            <div class="technology-item">
-              <div class="catppuccin-mark" role="img" aria-label="Catppuccin palette"><i></i><i></i><i></i><i></i></div>
-              <span>Catppuccin</span>
-            </div>
-            <div class="technology-item">
-              <img src="./assets/tech/nodedotjs.svg" alt="Node.js" loading="lazy">
-              <span>Node.js</span>
-            </div>
-            <div class="technology-item">
-              <img src="./assets/tech/handlebarsdotjs.svg" alt="Handlebars" loading="lazy">
-              <span>Handlebars</span>
-            </div>
-            <div class="technology-item">
-              <img src="https://cdn.simpleicons.org/githubactions/2088FF" alt="GitHub Actions" loading="lazy">
-              <span>GitHub Actions</span>
-            </div>
-            <div class="technology-item">
-              <img src="https://cdn.simpleicons.org/cloudflare/F38020" alt="Cloudflare" loading="lazy">
-              <span>Cloudflare</span>
-            </div>
-            <div class="technology-item">
-              <img src="https://cdn.simpleicons.org/cloudflareworkers/F38020" alt="Cloudflare Workers" loading="lazy">
-              <span>Cloudflare Workers</span>
-            </div>
-            <div class="technology-item">
-              <img src="https://cdn.simpleicons.org/pnpm/F69220" alt="pnpm" loading="lazy">
-              <span>pnpm</span>
-            </div>
-            <div class="technology-item">
-              <img src="./assets/tech/typescript.svg" alt="TypeScript" loading="lazy">
-              <span>TypeScript</span>
             </div>
           </div>
         </div>
