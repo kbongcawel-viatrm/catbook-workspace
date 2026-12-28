@@ -172,10 +172,10 @@
       .footer-top:hover { color: var(--mauve); }
       .workflow-overview {
         display: grid;
-        /* Allocate 30% of the row to the mascot and 70% to its speech bubble. */
-        grid-template-columns: minmax(0, 3fr) minmax(0, 7fr);
+        /* Keep the mascot, speech bubble, and workflow diagram on one row. */
+        grid-template-columns: minmax(0, 5fr) minmax(0, 12fr) minmax(72px, 3fr);
         align-items: center;
-        column-gap: clamp(18px, 2.6vw, 30px);
+        column-gap: clamp(14px, 2vw, 24px);
         row-gap: 12px;
         width: 100%;
         max-width: 1160px;
@@ -185,15 +185,16 @@
         display: block;
         width: 100%;
         max-width: none;
-        max-height: 250px;
+        max-height: 230px;
         justify-self: center;
         object-fit: contain;
       }
       .workflow-diagram {
         display: block;
-        grid-column: 2;
-        width: min(100%, 170px);
-        max-width: 170px;
+        grid-column: 3;
+        grid-row: 1;
+        width: 100%;
+        max-width: 112px;
         height: auto;
         justify-self: center;
         object-fit: contain;
@@ -231,18 +232,19 @@
       }
       @media (max-width: 760px) {
         .workflow-overview {
-          grid-template-columns: minmax(0, 3fr) minmax(0, 7fr);
-          column-gap: 14px;
+          grid-template-columns: minmax(0, 5fr) minmax(0, 12fr) minmax(58px, 3fr);
+          column-gap: 10px;
           row-gap: 10px;
         }
         .workflow-overview > img:not(.workflow-diagram) {
-          max-height: 190px;
+          max-height: 180px;
         }
         .workflow-diagram {
-          grid-column: 2;
-          width: min(100%, 150px);
-          max-width: 150px;
-          margin-top: 4px;
+          grid-column: 3;
+          grid-row: 1;
+          width: 100%;
+          max-width: 82px;
+          margin-top: 0;
         }
         .workflow-message { padding: 18px; }
         .workflow-message .section-intro { font-size: 13px; }
@@ -256,7 +258,8 @@
         .workflow-message { max-width: 100%; padding: 20px; }
         .workflow-diagram {
           grid-column: 1;
-          width: min(100%, 145px);
+          grid-row: auto;
+          width: min(100%, 112px);
         }
       }
       .section-brand {
