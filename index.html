@@ -65,20 +65,8 @@
         --accent-border: #7556c455;
       }
       :root[data-theme="light"] body { background: var(--base); }
-      :root[data-theme="light"] .hero-video {
-        opacity: .08;
-        filter: brightness(1.35) saturate(.55);
-      }
-      :root[data-theme="light"] .hero::after {
-        background:
-          linear-gradient(90deg, color-mix(in srgb, var(--base) 94%, transparent), color-mix(in srgb, var(--base) 88%, transparent)),
-          linear-gradient(0deg, color-mix(in srgb, var(--base) 96%, transparent), color-mix(in srgb, var(--base) 72%, transparent));
-      }
-      :root[data-theme="light"] #template::before {
-        background:
-          linear-gradient(90deg, color-mix(in srgb, var(--base) 94%, transparent), color-mix(in srgb, var(--base) 90%, transparent)),
-          linear-gradient(0deg, color-mix(in srgb, var(--base) 96%, transparent), color-mix(in srgb, var(--base) 86%, transparent));
-      }
+      /* Keep both looping video backgrounds equally visible in dark and light themes.
+         The overlays below use the active theme's --base color at the same opacity. */
       :root[data-theme="light"] .contact-banner {
         filter: brightness(1.12) saturate(.78);
       }
