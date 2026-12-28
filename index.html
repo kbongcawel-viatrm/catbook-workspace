@@ -64,6 +64,40 @@
         --accent-tint: #7556c41a;
         --accent-border: #7556c455;
       }
+      :root[data-theme="light"] body { background: var(--base); }
+      :root[data-theme="light"] .hero-video {
+        opacity: .08;
+        filter: brightness(1.35) saturate(.55);
+      }
+      :root[data-theme="light"] .hero::after {
+        background:
+          linear-gradient(90deg, color-mix(in srgb, var(--base) 94%, transparent), color-mix(in srgb, var(--base) 88%, transparent)),
+          linear-gradient(0deg, color-mix(in srgb, var(--base) 96%, transparent), color-mix(in srgb, var(--base) 72%, transparent));
+      }
+      :root[data-theme="light"] #template::before {
+        background:
+          linear-gradient(90deg, color-mix(in srgb, var(--base) 94%, transparent), color-mix(in srgb, var(--base) 90%, transparent)),
+          linear-gradient(0deg, color-mix(in srgb, var(--base) 96%, transparent), color-mix(in srgb, var(--base) 86%, transparent));
+      }
+      :root[data-theme="light"] .contact-banner {
+        filter: brightness(1.12) saturate(.78);
+      }
+      :root[data-theme="light"] .feature,
+      :root[data-theme="light"] .stack-item,
+      :root[data-theme="light"] .contact-card,
+      :root[data-theme="light"] .workflow-message,
+      :root[data-theme="light"] .roadmap-message {
+        border-color: var(--surface-border);
+      }
+      :root[data-theme="light"] .theme-toggle,
+      :root[data-theme="light"] .stack-toggle {
+        background: var(--surface);
+        color: var(--text);
+      }
+      html, body, .site-header, .preview, .feature, .stack-item,
+      .contact-card, .site-footer, .section-brand, .workflow-message {
+        transition: background-color .22s ease, color .22s ease, border-color .22s ease;
+      }
       * { box-sizing: border-box; }
       html { scroll-behavior: smooth; scroll-padding-top: 88px; }
       body { margin: 0; background: var(--base); color: var(--text); font-family: var(--body); -webkit-font-smoothing: antialiased; }
@@ -150,10 +184,10 @@
       .footer-top:hover { color: var(--mauve); }
       .workflow-overview {
         display: grid;
-        grid-template-columns: minmax(140px, 220px) minmax(0, 1fr);
+        grid-template-columns: minmax(120px, 170px) minmax(0, 1fr) minmax(170px, 210px);
         align-items: center;
-        gap: 30px;
-        max-width: 900px;
+        gap: clamp(16px, 2.4vw, 28px);
+        max-width: 1160px;
         margin: 18px 0 30px;
       }
       .workflow-overview > img {
@@ -161,6 +195,15 @@
         width: 100%;
         max-height: 210px;
         object-fit: contain;
+      }
+      .workflow-diagram {
+        display: block;
+        width: 100%;
+        max-width: 210px;
+        height: auto;
+        justify-self: center;
+        object-fit: contain;
+        filter: drop-shadow(0 10px 24px var(--preview-shadow));
       }
       .workflow-message {
         position: relative;
@@ -190,10 +233,16 @@
         font-size: 15px;
         line-height: 1.85;
       }
-      @media (max-width: 600px) {
+      @media (max-width: 760px) {
         .workflow-overview {
-          grid-template-columns: minmax(90px, 130px) minmax(0, 1fr);
+          grid-template-columns: minmax(90px, 120px) minmax(0, 1fr);
           gap: 16px;
+        }
+        .workflow-diagram {
+          grid-column: 1 / -1;
+          width: min(100%, 220px);
+          max-width: 220px;
+          margin-top: 8px;
         }
         .workflow-message { padding: 16px; }
         .workflow-message .section-intro { font-size: 13px; }
@@ -209,11 +258,27 @@
         border-radius: 16px;
         background: var(--feature-bg);
       }
-      .section-brand > img {
+      .section-brand-identity {
+        display: flex;
+        min-width: 0;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        text-align: center;
+      }
+      .section-brand-identity > img {
         display: block;
-        width: 100%;
-        max-height: 82px;
+        width: 76px;
+        max-height: 76px;
         object-fit: contain;
+      }
+      .section-brand-identity > span {
+        color: var(--text);
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: .11em;
+        line-height: 1.35;
       }
       .section-brand .section-brand-icon { width: 76px; max-height: 76px; }
       .section-brand .technology-showcase {
@@ -244,7 +309,7 @@
       }
       @media (max-width: 480px) {
         .section-brand { grid-template-columns: 1fr; }
-        .section-brand > img { width: 76px; margin: 0 auto 4px; }
+        .section-brand-identity { margin: 0 auto 4px; }
         .section-brand .technology-showcase { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       }
       .stack-intro-row { display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: center; gap: 26px; margin: 0 0 26px; }
@@ -474,10 +539,14 @@
               <div class="workflow-message">
                 <p class="section-intro">This repository is a template for creating static web pages. Its architecture lets us reuse the same template across static web development projects. With templated code and reusable workflows, we keep implementations consistent across deployments. Maintenance is also easier because the same codebase is maintained across all deployments.</p>
               </div>
+              <img class="workflow-diagram" src="./assets/tech/workflow-diagram.svg" alt="A numbered workflow card branching into three connected process steps" loading="lazy">
             </div>
           </div>
           <div class="section-brand" aria-label="Catbook Workspace branding and technology stack">
-            <img class="section-brand-icon" src="./assets/tech/05-catbook-purple-icon-only.png" alt="Catbook purple icon">
+            <div class="section-brand-identity">
+              <img class="section-brand-icon" src="./assets/tech/05-catbook-purple-icon-only.png" alt="Catbook purple icon">
+              <span>CATBOOK WORKSPACE</span>
+            </div>
             <div class="technology-showcase" aria-label="Technologies used by Catbook Workspace">
                         <div class="technology-item">
                           <img src="https://cdn.simpleicons.org/github/E6EDF3" alt="GitHub" loading="lazy">
@@ -717,24 +786,38 @@
       </div>
     </footer>
     <script>
-      document.getElementById("footer-year").textContent = new Date().getFullYear();
+      const footerYear = document.getElementById("footer-year");
+      if (footerYear) footerYear.textContent = new Date().getFullYear();
+
+      const root = document.documentElement;
       const themeToggle = document.querySelector(".theme-toggle");
-      const storedTheme = localStorage.getItem("catbook-theme");
-      const initialTheme = storedTheme === "light" ? "light" : "dark";
-      document.documentElement.dataset.theme = initialTheme;
+      const readStoredTheme = () => {
+        try { return window.localStorage.getItem("catbook-theme"); }
+        catch (_) { return null; }
+      };
+      const persistTheme = (theme) => {
+        try { window.localStorage.setItem("catbook-theme", theme); }
+        catch (_) { /* Theme switching still works when storage is unavailable. */ }
+      };
+      const initialTheme = readStoredTheme() === "light" ? "light" : "dark";
       const updateThemeToggle = (theme) => {
         const light = theme === "light";
+        root.dataset.theme = theme;
+        const themeColor = document.querySelector('meta[name="theme-color"]');
+        if (themeColor) themeColor.setAttribute("content", light ? "#f7f4fd" : "#1e1e2e");
+        if (!themeToggle) return;
         themeToggle.setAttribute("aria-pressed", String(light));
         themeToggle.setAttribute("aria-label", `Switch to ${light ? "dark" : "light"} theme`);
         themeToggle.innerHTML = `<span aria-hidden="true">${light ? "☾" : "☀"}</span><span>${light ? "Dark mode" : "Light mode"}</span>`;
       };
       updateThemeToggle(initialTheme);
-      themeToggle.addEventListener("click", () => {
-        const nextTheme = document.documentElement.dataset.theme === "light" ? "dark" : "light";
-        document.documentElement.dataset.theme = nextTheme;
-        localStorage.setItem("catbook-theme", nextTheme);
-        updateThemeToggle(nextTheme);
-      });
+      if (themeToggle) {
+        themeToggle.addEventListener("click", () => {
+          const nextTheme = root.dataset.theme === "light" ? "dark" : "light";
+          updateThemeToggle(nextTheme);
+          persistTheme(nextTheme);
+        });
+      }
 
       const stackTrack = document.getElementById("stack-track");
       const stackToggle = document.querySelector(".stack-toggle");
