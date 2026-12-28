@@ -148,9 +148,56 @@
       .footer-copyright, .footer-top { color: var(--subtle); font-size: 11px; }
       .footer-top { font-weight: 700; text-decoration: none; white-space: nowrap; }
       .footer-top:hover { color: var(--mauve); }
-      .workflow-overview { display: grid; grid-template-columns: minmax(140px, 220px) 1fr; align-items: center; gap: 30px; max-width: 900px; margin: 18px 0 30px; }
-      .workflow-overview img { display: block; width: 100%; max-height: 210px; object-fit: contain; }
-      .workflow-overview .section-intro { max-width: none; margin: 0; font-size: 15px; }
+      .workflow-overview {
+        display: grid;
+        grid-template-columns: minmax(140px, 220px) minmax(0, 1fr);
+        align-items: center;
+        gap: 30px;
+        max-width: 900px;
+        margin: 18px 0 30px;
+      }
+      .workflow-overview > img {
+        display: block;
+        width: 100%;
+        max-height: 210px;
+        object-fit: contain;
+      }
+      .workflow-message {
+        position: relative;
+        padding: clamp(20px, 3vw, 30px);
+        border: 1px solid var(--accent-border);
+        border-radius: 20px 20px 20px 6px;
+        background:
+          linear-gradient(145deg, color-mix(in srgb, var(--accent-tint) 75%, transparent), transparent 72%),
+          var(--feature-bg);
+        box-shadow: 0 18px 48px var(--preview-shadow);
+      }
+      .workflow-message::before {
+        content: "";
+        position: absolute;
+        left: -9px;
+        top: 50%;
+        width: 16px;
+        height: 16px;
+        border-left: 1px solid var(--accent-border);
+        border-bottom: 1px solid var(--accent-border);
+        background: var(--feature-bg);
+        transform: translateY(-50%) rotate(45deg);
+      }
+      .workflow-message .section-intro {
+        max-width: none;
+        margin: 0;
+        font-size: 15px;
+        line-height: 1.85;
+      }
+      @media (max-width: 600px) {
+        .workflow-overview {
+          grid-template-columns: minmax(90px, 130px) minmax(0, 1fr);
+          gap: 16px;
+        }
+        .workflow-message { padding: 16px; }
+        .workflow-message .section-intro { font-size: 13px; }
+      }
       .section-brand { display: flex; justify-content: center; align-items: center; gap: 28px; margin: 0 0 34px; padding: 20px; border: 1px solid var(--surface-border); border-radius: 16px; background: var(--feature-bg); }
       .section-brand img { display: block; width: min(100%, 230px); max-height: 82px; object-fit: contain; }
       .section-brand .section-brand-icon { width: 76px; max-height: 76px; }
@@ -379,7 +426,9 @@
             <div class="section-kicker">A repeatable workflow</div>
             <div class="workflow-overview">
               <img src="./assets/tech/06-tinker-color-icon-only.png" alt="Tinker mascot">
-              <p class="section-intro">This repository is a template for creating static web pages. Its architecture lets us reuse the same template across static web development projects. With templated code and reusable workflows, we keep implementations consistent across deployments. Maintenance is also easier because the same codebase is maintained across all deployments.</p>
+              <div class="workflow-message">
+                <p class="section-intro">This repository is a template for creating static web pages. Its architecture lets us reuse the same template across static web development projects. With templated code and reusable workflows, we keep implementations consistent across deployments. Maintenance is also easier because the same codebase is maintained across all deployments.</p>
+              </div>
             </div>
           </div>
           <div class="section-brand" aria-label="Catbook Workspace branding">
