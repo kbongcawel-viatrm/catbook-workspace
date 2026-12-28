@@ -148,40 +148,60 @@
       .footer-copyright, .footer-top { color: var(--subtle); font-size: 11px; }
       .footer-top { font-weight: 700; text-decoration: none; white-space: nowrap; }
       .footer-top:hover { color: var(--mauve); }
-      .workflow-overview { display: grid; grid-template-columns: minmax(140px, 220px) 1fr; align-items: center; gap: 30px; max-width: 900px; margin: 18px 0 30px; }
-      .workflow-overview img { display: block; width: 100%; max-height: 210px; object-fit: contain; }
-      .workflow-overview .section-intro { max-width: none; margin: 0; font-size: 15px; }
+      .workflow-overview {
+        display: grid;
+        grid-template-columns: minmax(140px, 220px) minmax(0, 1fr);
+        align-items: center;
+        gap: 30px;
+        max-width: 900px;
+        margin: 18px 0 30px;
+      }
+      .workflow-overview > img {
+        display: block;
+        width: 100%;
+        max-height: 210px;
+        object-fit: contain;
+      }
+      .workflow-message {
+        position: relative;
+        padding: clamp(20px, 3vw, 30px);
+        border: 1px solid var(--accent-border);
+        border-radius: 20px 20px 20px 6px;
+        background:
+          linear-gradient(145deg, color-mix(in srgb, var(--accent-tint) 75%, transparent), transparent 72%),
+          var(--feature-bg);
+        box-shadow: 0 18px 48px var(--preview-shadow);
+      }
+      .workflow-message::before {
+        content: "";
+        position: absolute;
+        left: -9px;
+        top: 50%;
+        width: 16px;
+        height: 16px;
+        border-left: 1px solid var(--accent-border);
+        border-bottom: 1px solid var(--accent-border);
+        background: var(--feature-bg);
+        transform: translateY(-50%) rotate(45deg);
+      }
+      .workflow-message .section-intro {
+        max-width: none;
+        margin: 0;
+        font-size: 15px;
+        line-height: 1.85;
+      }
+      @media (max-width: 600px) {
+        .workflow-overview {
+          grid-template-columns: minmax(90px, 130px) minmax(0, 1fr);
+          gap: 16px;
+        }
+        .workflow-message { padding: 16px; }
+        .workflow-message .section-intro { font-size: 13px; }
+      }
       .section-brand { display: flex; justify-content: center; align-items: center; gap: 28px; margin: 0 0 34px; padding: 20px; border: 1px solid var(--surface-border); border-radius: 16px; background: var(--feature-bg); }
       .section-brand img { display: block; width: min(100%, 230px); max-height: 82px; object-fit: contain; }
       .section-brand .section-brand-icon { width: 76px; max-height: 76px; }
       .section-brand img:only-child { width: min(100%, 230px); }
-      .roadmap-brand {
-        display: grid;
-        place-items: center;
-        width: 100%;
-        max-width: 720px;
-        aspect-ratio: 16 / 9;
-        box-sizing: border-box;
-        margin: clamp(24px, 4vw, 42px) auto clamp(28px, 4vw, 40px);
-        padding: clamp(12px, 2.5vw, 24px);
-        overflow: hidden;
-        border: 1px solid var(--surface-border);
-        border-radius: clamp(14px, 2vw, 20px);
-        background:
-          radial-gradient(ellipse at 50% 45%, var(--accent-tint), transparent 68%),
-          var(--feature-bg);
-        box-shadow: 0 18px 48px var(--preview-shadow);
-      }
-      .roadmap-brand-video {
-        display: block;
-        width: 100%;
-        height: 100%;
-        max-height: 100%;
-        object-fit: contain;
-        border: 0;
-        border-radius: 12px;
-        background: transparent;
-      }
       .stack-intro-row { display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: center; gap: 26px; margin: 0 0 26px; }
       .stack-intro-logo { display: block; width: 100%; max-width: 112px; height: auto; object-fit: contain; }
       .stack-intro-row .section-heading { margin: 0; }
@@ -228,6 +248,75 @@
       .roadmap-mascot::after { width: 246px; height: 246px; border-color: var(--orbit-ring); }
       .roadmap-mascot img { position: relative; z-index: 1; display: block; width: min(88%, 205px); max-height: 240px; object-fit: contain; }
       .roadmap-messages { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+      .technology-showcase {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 14px;
+        width: 100%;
+        margin: clamp(28px, 4vw, 42px) auto 0;
+        padding: clamp(18px, 3vw, 30px);
+        border: 1px solid var(--surface-border);
+        border-radius: clamp(14px, 2vw, 20px);
+        background:
+          radial-gradient(ellipse at 50% 45%, var(--accent-tint), transparent 68%),
+          var(--feature-bg);
+        box-shadow: 0 18px 48px var(--preview-shadow);
+      }
+      .technology-item {
+        display: flex;
+        min-width: 0;
+        min-height: 94px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 12px 8px;
+        border: 1px solid var(--surface-border);
+        border-radius: 12px;
+        background: color-mix(in srgb, var(--mantle) 76%, transparent);
+        text-align: center;
+        transition: transform .18s ease, border-color .18s ease;
+      }
+      .technology-item:hover {
+        transform: translateY(-3px);
+        border-color: var(--accent-border);
+      }
+      .technology-item img,
+      .technology-item svg {
+        display: block;
+        width: 34px;
+        height: 34px;
+        object-fit: contain;
+      }
+      .technology-item span {
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 700;
+        line-height: 1.3;
+      }
+      .technology-item .catppuccin-mark {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+      }
+      .catppuccin-mark i {
+        display: block;
+        width: 8px;
+        height: 25px;
+        border-radius: 5px;
+      }
+      .catppuccin-mark i:nth-child(1) { background: #f5c2e7; }
+      .catppuccin-mark i:nth-child(2) { background: #cba6f7; }
+      .catppuccin-mark i:nth-child(3) { background: #89b4fa; }
+      .catppuccin-mark i:nth-child(4) { background: #a6e3a1; }
+      @media (max-width: 760px) {
+        .technology-showcase { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
+        .technology-item { min-height: 86px; }
+      }
+      @media (max-width: 420px) {
+        .technology-showcase { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 12px; }
+      }
       .roadmap-message { position: relative; min-height: 142px; padding: 19px; border: 1px solid var(--surface-border); border-radius: 16px 16px 16px 5px; background: var(--feature-bg); }
       .roadmap-message::before { content: ""; position: absolute; left: -5px; bottom: 18px; width: 9px; height: 9px; border-left: 1px solid var(--surface-border); border-bottom: 1px solid var(--surface-border); background: var(--feature-bg); transform: rotate(45deg); }
       .roadmap-message .message-number { display: inline-grid; width: 27px; height: 27px; place-items: center; margin-bottom: 12px; border: 1px solid var(--accent-border); border-radius: 50%; background: var(--accent-tint); color: var(--mauve); font: 700 11px var(--display); }
@@ -337,7 +426,9 @@
             <div class="section-kicker">A repeatable workflow</div>
             <div class="workflow-overview">
               <img src="./assets/tech/06-tinker-color-icon-only.png" alt="Tinker mascot">
-              <p class="section-intro">This repository is a template for creating static web pages. Its architecture lets us reuse the same template across static web development projects. With templated code and reusable workflows, we keep implementations consistent across deployments. Maintenance is also easier because the same codebase is maintained across all deployments.</p>
+              <div class="workflow-message">
+                <p class="section-intro">This repository is a template for creating static web pages. Its architecture lets us reuse the same template across static web development projects. With templated code and reusable workflows, we keep implementations consistent across deployments. Maintenance is also easier because the same codebase is maintained across all deployments.</p>
+              </div>
             </div>
           </div>
           <div class="section-brand" aria-label="Catbook Workspace branding">
@@ -473,19 +564,59 @@
               </div>
             </div>
           </div>
-          <div class="roadmap-brand" aria-label="Catbook Workspace featured video">
-            <video
-              class="roadmap-brand-video"
-              autoplay
-              muted
-              loop
-              playsinline
-              preload="metadata"
-              disablepictureinpicture
-              aria-label="Catbook Workspace roadmap video">
-              <source src="./assets/tech/logo-hop-optimized.webm" type="video/webm">
-              Your browser does not support embedded video.
-            </video>
+          <div class="technology-showcase" aria-label="Technologies used by Catbook Workspace">
+            <div class="technology-item">
+              <img src="https://cdn.simpleicons.org/github/E6EDF3" alt="GitHub" loading="lazy">
+              <span>GitHub</span>
+            </div>
+            <div class="technology-item">
+              <img src="./assets/tech/rust.svg" alt="Rust" loading="lazy">
+              <span>Rust</span>
+            </div>
+            <div class="technology-item">
+              <svg viewBox="0 0 40 40" role="img" aria-label="mdBook">
+                <path d="M5 8.5c5-2 10-1.5 15 1.5v23c-5-3-10-3.5-15-1.5z" fill="none" stroke="#cba6f7" stroke-width="2.5" stroke-linejoin="round"/>
+                <path d="M35 8.5c-5-2-10-1.5-15 1.5v23c5-3 10-3.5 15-1.5z" fill="none" stroke="#89b4fa" stroke-width="2.5" stroke-linejoin="round"/>
+                <path d="M10 14h6M10 19h6M24 14h6M24 19h6" stroke="#a6adc8" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              <span>mdBook</span>
+            </div>
+            <div class="technology-item">
+              <img src="./assets/tech/sass.svg" alt="Sass" loading="lazy">
+              <span>Sass / SCSS</span>
+            </div>
+            <div class="technology-item">
+              <div class="catppuccin-mark" role="img" aria-label="Catppuccin palette"><i></i><i></i><i></i><i></i></div>
+              <span>Catppuccin</span>
+            </div>
+            <div class="technology-item">
+              <img src="./assets/tech/nodedotjs.svg" alt="Node.js" loading="lazy">
+              <span>Node.js</span>
+            </div>
+            <div class="technology-item">
+              <img src="./assets/tech/handlebarsdotjs.svg" alt="Handlebars" loading="lazy">
+              <span>Handlebars</span>
+            </div>
+            <div class="technology-item">
+              <img src="https://cdn.simpleicons.org/githubactions/2088FF" alt="GitHub Actions" loading="lazy">
+              <span>GitHub Actions</span>
+            </div>
+            <div class="technology-item">
+              <img src="https://cdn.simpleicons.org/cloudflare/F38020" alt="Cloudflare" loading="lazy">
+              <span>Cloudflare</span>
+            </div>
+            <div class="technology-item">
+              <img src="https://cdn.simpleicons.org/cloudflareworkers/F38020" alt="Cloudflare Workers" loading="lazy">
+              <span>Cloudflare Workers</span>
+            </div>
+            <div class="technology-item">
+              <img src="https://cdn.simpleicons.org/pnpm/F69220" alt="pnpm" loading="lazy">
+              <span>pnpm</span>
+            </div>
+            <div class="technology-item">
+              <img src="./assets/tech/typescript.svg" alt="TypeScript" loading="lazy">
+              <span>TypeScript</span>
+            </div>
           </div>
         </div>
       </section>
